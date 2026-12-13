@@ -15,8 +15,9 @@ Windows 桌面应用：内置 45 项明面/隐藏玩机能力、设备检测、�
 import argparse, io, json, os, platform, shutil, subprocess, sys, time, webbrowser, zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-APP = "小米玩机工具箱"
-VERSION = "1.0"
+from version import APP, SUB, VERSION
+
+VERSION = VERSION
 
 
 def app_dir():
@@ -268,6 +269,7 @@ input{background:#0b0d11;border:1px solid #2a2f39;color:#ddd7cb;border-radius:6p
   <div class="tab on" data-t="surface">明面能力 20</div>
   <div class="tab" data-t="hidden">隐藏能力 25</div>
   <div class="tab" data-t="device">设备与环境</div>
+  <div class="tab" data-t="extra">附加工具</div>
   <div class="tab" data-t="module">模块打包</div>
   <div class="tab" data-t="check">隐藏自检</div>
 </div>
@@ -279,6 +281,14 @@ input{background:#0b0d11;border:1px solid #2a2f39;color:#ddd7cb;border-radius:6p
   <div class="card"><h3>检测</h3><p>只读探测：adb / fastboot / edl / 9008 口</p>
   <button class="btn" onclick="detect()">开始检测</button>
   <pre id="devout">未检测</pre></div>
+</section>
+
+<section id="extra">
+  <div class="card"><h3>附加工具</h3><p>环境自检 / 备份清单 / 导出报告，只读不改设备</p>
+  <button class="btn" onclick="fetchExtra('env')">环境自检</button>
+  <button class="btn" onclick="fetchExtra('backups')">备份清单</button>
+  <button class="btn" onclick="fetchExtra('report')">导出报告</button>
+  <pre id="extraout">-</pre></div>
 </section>
 
 <section id="module">
@@ -333,6 +343,8 @@ function addExtraGroups(){
 }
 async function detect(){document.getElementById('devout').textContent='检测中…';
   const r=await fetch('/api/detect');document.getElementById('devout').textContent=JSON.stringify(await r.json(),null,1);}
+async function fetchExtra(kind){const el=document.getElementById('extraout');el.textContent='处理中…';
+  const r=await fetch('/api/extra?kind='+kind);const j=await r.json();el.textContent=JSON.stringify(j,null,1);}
 async function mkModule(){
   const name=document.getElementById('mname').value||'未命名模块';
   const id=document.getElementById('mid').value||'playkit_mod';
@@ -369,6 +381,18 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, json.dumps(detect(), ensure_ascii=False, indent=1))
         if self.path == "/api/caps":
             return self._send(200, json.dumps(load_caps(), ensure_ascii=False))
+        if self.path.startswith("/api/extra"):
+            import tools_extra as te
+            from urllib.parse import urlparse, parse_qs
+            kind = parse_qs(urlparse(self.path).query).get("kind", ["env"])[0]
+            try:
+                if kind == "backups":
+                    return self._send(200, json.dumps({"ok": True, "rows": te.list_backups()}, ensure_ascii=False))
+                if kind == "report":
+                    return self._send(200, json.dumps({"ok": True, "path": te.export_report()}, ensure_ascii=False))
+                return self._send(200, json.dumps({"ok": True, "env": te.env_check()}, ensure_ascii=False))
+            except Exception as ex:
+                return self._send(200, json.dumps({"ok": False, "error": str(ex)}, ensure_ascii=False))
         return self._send(404, json.dumps({"error": "not found"}))
 
     def do_POST(self):
@@ -426,6 +450,12 @@ def main(argv=None):
     ps = sub.add_parser("selfcheck", help="生成隐藏自检脚本")
     ps.add_argument("--out", default="")
     ps.add_argument("--run", action="store_true")
+    pe = sub.add_parser("env", help="环境与工具链就位检查")
+    pb = sub.add_parser("backups", help="本地备份镜像清单")
+    pr = sub.add_parser("report", help="导出环境与设备 Markdown 报告")
+    pf = sub.add_parser("fw-check", help="固件包哈希校验")
+    pf.add_argument("path")
+    pf.add_argument("md5", nargs="?", default="")
     pv = sub.add_parser("serve", help="起界面")
     pv.add_argument("--port", type=int, default=8765)
     pv.add_argument("--host", default="127.0.0.1")
@@ -459,6 +489,39 @@ def main(argv=None):
             return 0 if r["ok"] else 2
         print("跑法：adb push %s /data/local/tmp/ && adb shell sh /data/local/tmp/%s"
               % (os.path.basename(p), os.path.basename(p)))
+        return 0
+    if a.cmd == "env":
+        import tools_extra as te
+        e = te.env_check()
+        print("Python %s｜%s" % (e["python"], e["platform"]))
+        for n, p in e["tools"].items():
+            print("  %-9s %s" % (n, p or "缺失"))
+        print("  loader  %d 个" % e["loader_count"])
+        if e["missing"]:
+            print("  缺项：%s" % "、".join(e["missing"]))
+        return 0
+    if a.cmd == "backups":
+        import tools_extra as te
+        rows = te.list_backups()
+        print("本地备份 %d 个：" % len(rows))
+        for b in rows:
+            print("  %-28s %8.1f KB  %s" % (b["name"], b["size_kb"], b["mtime"]))
+        return 0
+    if a.cmd == "report":
+        import tools_extra as te
+        print("报告已导出：%s" % te.export_report())
+        return 0
+    if a.cmd == "fw-check":
+        import tools_extra as te
+        r = te.fw_check(a.path, a.md5 or None)
+        if not r.get("ok"):
+            print(r.get("err", "校验失败"))
+            return 2
+        print("文件：%s（%.2f MB）" % (r["name"], r["size_mb"]))
+        print("sha256：%s" % r["sha256"])
+        print("md5　：%s" % r["md5"])
+        if r["match"] is not None:
+            print("校验：%s" % ("一致 ✓" if r["match"] else "不一致 ✗"))
         return 0
     if a.cmd == "serve":
         serve(a.port, a.host, a.open)

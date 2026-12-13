@@ -7,6 +7,7 @@ __pycache__/
 
 # 导出与备份产物
 PlayKit_export_*
+PlayKit_report_*
 gpt_*.txt
 *_backup*.img
 *.img

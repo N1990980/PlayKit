@@ -1,11 +1,11 @@
 # PlayKit · 玩机工具箱
 
-一个跑在控制台里的安卓玩机知识库与工具集。**1249 条实战条目、63 个分组**，涵盖 EDL 9008、fastboot、root、模块、反作弊、各平台刷机、分区详解、故障速查与错误码。
+一个跑在控制台里的安卓玩机知识库与工具集。**1265 条实战条目、63 个分组**，涵盖 EDL 9008、fastboot、root、模块、反作弊、各平台刷机、分区详解、故障速查与错误码。
 
 不联网、不收集数据、不自动执行。你按哪一条，它才做哪一条。
 
 ```
-  PlayKit  玩机工具箱 · 1249 项
+  PlayKit  玩机工具箱 · 1265 项
 
   ┌──────────────────────────────────────────────────────────────┐
   │ ⚠ 风 险 · 用了之后会怎样                                     │
@@ -64,6 +64,7 @@ python3 playkit_tui.py
 | `i` | 设备与平台信息 |
 | `t` | 切槽工具菜单 |
 | `m` | 模块信息 |
+| `x` | 附加工具（环境自检 / 备份清单 / 固件校验 / 只读侦察 / 报告导出） |
 | `s` | 环境自检 |
 | `q` | 退出 |
 
@@ -71,7 +72,7 @@ python3 playkit_tui.py
 
 条目页：`e` 执行、`c` 复制全文、`b` 返回。
 
-> `e` 只对真实可执行命令出现（1249 条中有 106 条）。会改动设备数据的命令（`flash`/`erase`/`format`/`set-active`）需要先按 `y` 确认。
+> `e` 只对真实可执行命令出现（1265 条中有 106 条）。会改动设备数据的命令（`flash`/`erase`/`format`/`set-active`）需要先按 `y` 确认。
 
 ### 命令行
 
@@ -85,6 +86,11 @@ python3 playkit_tui.py --grep loader           # 只搜标题
 python3 playkit_tui.py --hwid 8650             # 查高通 HWID
 python3 playkit_tui.py --fw-list 固件.zip       # 列固件包内容（体积升序）
 python3 playkit_tui.py --export md             # 导出 Markdown
+python3 playkit_tui.py --env-check             # 环境与工具链就位检查
+python3 playkit_tui.py --backups              # 本地备份镜像清单
+python3 playkit_tui.py --fw-check 固件.zip [md5]  # 固件包 sha256/md5 校验
+python3 playkit_tui.py --adb-scan             # 只读设备侦察（不写入）
+python3 playkit_tui.py --report                # 导出环境与设备 Markdown 报告
 ```
 
 切槽相关（`slot_tool.py`）：
@@ -107,13 +113,16 @@ python3 slot_tool.py --backup-part misc   # 备份单个分区
 PlayKit/
 ├── playkit_tui.py        # 控制台界面 + CLI 入口（约 1600 行）
 ├── slot_tool.py          # 切槽 / EDL / 备份（约 1550 行）
-├── playkit.py            # 轻量 CLI（device/matrix/module/selfcheck/serve）
+├── playkit.py            # 轻量 CLI + 本地 Web 界面
+├── tools_extra.py        # 附加工具：环境自检 / 备份清单 / 固件校验 / 只读侦察 / 报告
+├── version.py            # 版本号单一来源
 ├── sitecustomize.py      # Windows 双击启动钩子
-├── capabilities.json     # 1249 条能力数据（唯一数据源）
+├── capabilities.json     # 1265 条能力数据（唯一数据源）
 ├── hwid_table.json       # 高通 HWID 对照
 ├── devices.json          # 机型档案
 ├── Start_PlayKit.bat     # Windows 启动脚本
 ├── selfcheck.sh          # 设备端隐藏性自检
+├── scripts/build_release.py  # 免安装发布包构建脚本
 ├── tests/                # 回归测试（121 项）
 ├── docs/                 # CLI 参考与风险说明
 └── vendor/               # 第三方二进制的获取说明（不入库）

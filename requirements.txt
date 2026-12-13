@@ -1,0 +1,5 @@
+# PlayKit 本体只使用 Python 标准库，无需安装任何第三方依赖。
+# 运行环境：Python 3.8+（Windows 免安装包已内嵌解释器，双击即用）。
+#
+# 高级功能（高通 EDL / 9008 读写）所需的第三方 Python 依赖，
+# 见 requirements-edl.txt（仅在使用 edl 通道时需要）。

@@ -2,6 +2,23 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.1.0] - 2026-12-13
+
+### 新增
+
+- **知识库扩充至 1265 条**（63 组），补充备份迁移、安全红线、工具链就位、只读侦察、固件校验、分区用途、故障排查等条目
+- **附加工具模块**（`tools_extra.py`）：环境自检、本地备份清单、固件包 sha256/md5 校验、只读设备侦察、环境与设备 Markdown 报告导出
+- TUI 主菜单新增 `x` 附加工具入口；CLI 新增 `--env-check` `--backups` `--fw-check` `--adb-scan` `--report`
+- `playkit.py` Web 界面同步附加工具卡片与 `/api/extra` 接口
+- 版本号统一由 `version.py` 单一来源导出；补充 `requirements.txt`（本体零依赖）与 `requirements-edl.txt`（edl 依赖清单）
+- 免安装发布包构建脚本 `scripts/build_release.py`：组装嵌入式 CPython、platform-tools、bkerler/edl 与纯 Python 依赖并压 zip
+
+### 已知限制
+
+- 免安装包内置纯 Python 依赖；C 扩展重依赖（lxml / capstone / keystone-engine / paramiko / Exscript / pycryptodomex）未随包分发，需在有 CPython 编译能力的环境 `pip install -r requirements-edl.txt`
+- 切槽与 EDL 流程仍以 `FAKE_STORE` + `FAKE_9008=1` 模拟测试，未接真机
+- 高通免授权补丁只对部分早期芯片有效，8 Gen 1 之后基本失效
+
 ## [1.0.0] - 2026-12-13
 
 首个公开版本。

@@ -6,6 +6,12 @@ BASE = os.path.dirname(os.path.abspath(sys.executable))
 if BASE not in sys.path:
     sys.path.insert(0, BASE)
 
+# edl 源码与随包纯 Python 依赖目录（若存在则加入导入路径）
+for _sub in ("edl", os.path.join("edl", "wheels")):
+    _p = os.path.join(BASE, _sub)
+    if os.path.isdir(_p) and _p not in sys.path:
+        sys.path.append(_p)
+
 _done = False
 
 

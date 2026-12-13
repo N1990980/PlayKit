@@ -12,9 +12,8 @@ import json, os, re, shutil, subprocess, sys, textwrap, time
 # Windows 下跑外部命令时不弹黑窗（Linux/macOS 为 0）
 _NFLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
 
-APP = "PlayKit"
-SUB = "玩机工具箱"
-VER = "2.2"
+from version import APP, SUB, VERSION as VER
+
 W = 68
 
 
@@ -348,7 +347,7 @@ def menu(caps):
             C.D, cut(note, 22), C.R))
     print()
     print("  " + hr())
-    keys = ("d", "全部"), ("i", "设备"), ("t", "切槽"), ("m", "模块"), ("s", "自检"), ("q", "退出")
+    keys = ("d", "全部"), ("i", "设备"), ("t", "切槽"), ("m", "模块"), ("x", "附加"), ("s", "自检"), ("q", "退出")
     line = "   "
     for k, name in keys:
         line += "%s%s%s %s%s%s   " % (C.H, k, C.R, C.D, name, C.R)
@@ -1250,6 +1249,75 @@ def slot_go(t):
     foot()
 
 
+def extra_menu():
+    """附加工具：环境自检 / 备份清单 / 固件校验 / 只读侦察 / 报告导出。"""
+    import tools_extra as te
+    while True:
+        clear()
+        risk_box(tight=True)
+        print()
+        print("  %s附加工具%s  %s只读 / 备份 / 校验，不改设备%s" % (C.H, C.R, C.D, C.R))
+        print("  " + hr())
+        print()
+        print("   1  环境自检（Python / adb / fastboot / edl / loader）")
+        print("   2  本地备份清单（镜像大小与时间）")
+        print("   3  固件包校验（sha256 / md5，可比对预期 md5）")
+        print("   4  只读设备侦察（型号 / 版本 / 槽位 / 应用，不写入）")
+        print("   5  导出环境与设备报告（Markdown）")
+        print("   0  返回")
+        c = input("\n   %s›%s " % (C.H, C.R)).strip().lower()
+        if c in ("0", "q", "返回"):
+            return
+        if c == "1":
+            e = te.env_check()
+            print("\n  Python %s｜%s" % (e["python"], e["platform"]))
+            for n, p in e["tools"].items():
+                print("  %-9s %s" % (n, p or "缺失"))
+            print("  loader  %d 个" % e["loader_count"])
+            if e["missing"]:
+                print("  缺项：%s" % "、".join(e["missing"]))
+            input("\n   回车继续")
+        elif c == "2":
+            rows = te.list_backups()
+            print("\n  本地备份 %d 个：" % len(rows))
+            for b in rows:
+                print("  %-28s %8.1f KB  %s" % (b["name"], b["size_kb"], b["mtime"]))
+            input("\n   回车继续")
+        elif c == "3":
+            fp = input("   固件包路径： ").strip().strip('"')
+            if not fp:
+                continue
+            md5 = input("   预期 md5（留空只算不比对）： ").strip().lower()
+            r = te.fw_check(fp, md5 or None)
+            if not r.get("ok"):
+                print("  %s" % r.get("err", "校验失败"))
+            else:
+                print("  文件：%s（%.2f MB）" % (r["name"], r["size_mb"]))
+                print("  sha256：%s" % r["sha256"])
+                print("  md5　：%s" % r["md5"])
+                if r["match"] is not None:
+                    print("  校验：%s" % ("一致 ✓" if r["match"] else "不一致 ✗"))
+            input("\n   回车继续")
+        elif c == "4":
+            r = te.adb_scan()
+            if not r.get("ok"):
+                print("\n  %s" % r.get("err", "侦察失败"))
+            else:
+                print("\n  型号：%s（%s）" % (r["model"], r["device"]))
+                print("  定制：%s｜安卓：%s｜槽位：%s" % (r["mod_device"], r["android"], r["slot"]))
+                print("  第三方应用：%d 个" % r["third_count"])
+                if r.get("foreground"):
+                    print("  前台：%s" % r["foreground"])
+                dev = te.match_device(r)
+                if dev:
+                    print("  档案：%s（EDL %s）" % (dev.get("name", ""), dev.get("edl", "—")))
+            input("\n   回车继续")
+        elif c == "5":
+            p = te.export_report()
+            print("\n  报告已导出：%s" % p)
+            input("\n   回车继续")
+
+
 def slot_menu():
     while True:
         clear()
@@ -1531,6 +1599,56 @@ def main(argv=None):
         it = g["items"][ii - 1]
         print("【%s】%s\n%s" % (g["name"], it["name"], it["cmd"]))
         return 0
+    if "--env-check" in argv:
+        import tools_extra as te
+        e = te.env_check()
+        print("Python %s｜%s" % (e["python"], e["platform"]))
+        for n, p in e["tools"].items():
+            print("  %-9s %s" % (n, p or "缺失"))
+        print("  loader  %d 个" % e["loader_count"])
+        if e["missing"]:
+            print("  缺项：%s" % "、".join(e["missing"]))
+        return 0
+    if "--backups" in argv:
+        import tools_extra as te
+        rows = te.list_backups()
+        print("本地备份 %d 个：" % len(rows))
+        for b in rows:
+            print("  %-28s %8.1f KB  %s" % (b["name"], b["size_kb"], b["mtime"]))
+        return 0
+    if "--fw-check" in argv:
+        import tools_extra as te
+        k = argv.index("--fw-check")
+        if k + 1 >= len(argv):
+            print("用法：--fw-check 固件包 [预期 md5]")
+            return 2
+        r = te.fw_check(argv[k + 1], argv[k + 2] if k + 2 < len(argv) else None)
+        if not r.get("ok"):
+            print(r.get("err", "校验失败"))
+            return 2
+        print("文件：%s（%.2f MB）" % (r["name"], r["size_mb"]))
+        print("sha256：%s" % r["sha256"])
+        print("md5　：%s" % r["md5"])
+        if r["match"] is not None:
+            print("校验：%s" % ("一致 ✓" if r["match"] else "不一致 ✗"))
+        return 0
+    if "--adb-scan" in argv:
+        import tools_extra as te
+        r = te.adb_scan()
+        if not r.get("ok"):
+            print(r.get("err", "侦察失败"))
+            return 2
+        print("型号：%s（%s）" % (r["model"], r["device"]))
+        print("定制：%s｜安卓：%s｜槽位：%s" % (r["mod_device"], r["android"], r["slot"]))
+        print("第三方应用：%d 个" % r["third_count"])
+        if r.get("foreground"):
+            print("前台：%s" % r["foreground"])
+        return 0
+    if "--report" in argv:
+        import tools_extra as te
+        p = te.export_report()
+        print("报告已导出：%s" % p)
+        return 0
     if "--detect" in argv:
         detect()
         return 0
@@ -1614,6 +1732,9 @@ def main(argv=None):
             continue
         if c == "m":
             module()
+            continue
+        if c == "x":
+            extra_menu()
             continue
         if c == "s":
             selfcheck()
