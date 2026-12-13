@@ -1,0 +1,30 @@
+name: 功能或条目建议
+description: 想要新的玩机条目、新的命令、新的分组
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 类型
+      options:
+        - 加条目（knowledge）
+        - 加功能（feature）
+        - 改交互（ui）
+        - 性能（perf）
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 具体内容
+      description: |
+        加条目请写：分组、条目名、正文（怎么做 + 做错了会怎样）。
+        只有一句话的条目不收。
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 为什么需要
+    validations:
+      required: true

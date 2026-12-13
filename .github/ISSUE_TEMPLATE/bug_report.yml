@@ -1,0 +1,36 @@
+name: Bug 报告
+description: 界面异常、命令报错、切槽失败
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先跑 `python3 tests/verify.py`，把结果贴上来。
+  - type: textarea
+    id: what
+    attributes:
+      label: 现象
+      description: 你做了什么，期望什么，实际发生了什么
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: 输出
+      description: 完整报错或界面文本（用 ``` 包起来）
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      placeholder: Windows 11 / Python 3.11 / PlayKit 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: 测试结果
+      description: 跑 `python3 tests/verify.py` 的最后一行
+      render: shell

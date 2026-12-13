@@ -1,0 +1,74 @@
+{
+  "houji": {
+    "name": "小米 14 国行",
+    "platform": "SM8650（骁龙 8 Gen3）",
+    "edl": "auth",
+    "hos3": "OS3.0.307.0.WNCCNXM",
+    "hos4": "OS4.0.2.0.XNCCNXM",
+    "android": "16",
+    "fw_size": "9.6 GB",
+    "fw_md5": "59aa823eacaa3a165cc71723621b2d0b",
+    "fw_url": "https://cdnorg.d.miui.com/OS3.0.307.0.WNCCNXM/houji_images_OS3.0.307.0.WNCCNXM_20260921.0000.00_16.0_cn_59aa823eac.tgz",
+    "parts": ["boot.img", "init_boot.img", "vbmeta.img", "misc.img", "super.img"],
+    "slot_off": 2048,
+    "loader": "免授权 loader 公开渠道没有，SM8650 走签名 EDL",
+    "via": "fastboot",
+    "why": "小米 2023 后对 EDL 加认证：loader 要签名，Firehose configure 还要授权 token，token 由售后系统按 SN 下发"
+  },
+  "shennong": {
+    "name": "小米 14 Pro 国行",
+    "platform": "SM8650（骁龙 8 Gen3）",
+    "edl": "auth",
+    "via": "fastboot",
+    "loader": "同上，免授权 loader 拿不到"
+  },
+  "aurora": {
+    "name": "小米 14 Ultra 国行",
+    "platform": "SM8650（骁龙 8 Gen3）",
+    "edl": "auth",
+    "via": "fastboot",
+    "loader": "同上，免授权 loader 拿不到"
+  },
+  "mondrian": {
+    "name": "Redmi K60 Pro 国行",
+    "platform": "SM8550（骁龙 8 Gen2）",
+    "edl": "auth",
+    "via": "fastboot",
+    "loader": "8 Gen2 起全面加认证"
+  },
+  "zhudi": {
+    "name": "小米 13 国行",
+    "platform": "SM8550（骁龙 8 Gen2）",
+    "edl": "auth",
+    "via": "fastboot",
+    "loader": "8 Gen2 起全面加认证"
+  },
+  "fuxi": {
+    "name": "小米 13 标准版（旧代号）",
+    "platform": "SM8550",
+    "edl": "auth",
+    "via": "fastboot",
+    "loader": "同上"
+  },
+  "ishtar": {
+    "name": "小米 13 Pro 国行",
+    "platform": "SM8550",
+    "edl": "auth",
+    "via": "fastboot",
+    "loader": "同上"
+  },
+  "alioth": {
+    "name": "小米 11（骁龙 888）",
+    "platform": "SM8350",
+    "edl": "open",
+    "via": "both",
+    "loader": "SM8350 时代的 loader 公开可得，9008 能读能写"
+  },
+  "umi": {
+    "name": "小米 10（骁龙 865）",
+    "platform": "SM8250",
+    "edl": "open",
+    "via": "both",
+    "loader": "SM8250 loader 公开可得，9008 完全可用"
+  }
+}

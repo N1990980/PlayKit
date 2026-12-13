@@ -1,0 +1,44 @@
+# ── 缓存与产物 ──────────────────────────────
+__pycache__/
+*.py[cod]
+*.pkl
+*.pyo
+.playkit_cache/
+
+# 导出与备份产物
+PlayKit_export_*
+gpt_*.txt
+*_backup*.img
+*.img
+*.bin
+*.elf
+*.melf
+
+# 保留测试夹具（模拟设备镜像）入库
+!tests/fixtures/device_store/*.img
+!tests/fixtures/device_store/*.bin
+
+# 临时工作目录
+_smoke/
+/tmp_*/
+*.log
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# 打包产物（发布走 Releases，不进仓库）
+dist/
+build/
+*.zip
+!tests/fixtures/sample_fw.zip
+*.bat.b64
+PlayKit_单文件.bat
+
+# 发行物（走 Releases 上传，不进 git 历史）
+*.exe
+*.7z
+PlayKit_*/

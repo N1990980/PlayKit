@@ -1,0 +1,48 @@
+# 更新日志
+
+格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
+
+## [1.0.0] - 2026-12-13
+
+首个公开版本。
+
+### 新增
+
+- **63 个分组、1249 条玩机条目**，按条数升序排列（5 → 180）
+- 控制台 TUI：分组浏览、组内分页（27 条/页）、条目页 `e` 执行 / `c` 复制
+- CLI：`--stats` `--groups` `--list` `--item` `--search` `--grep` `--hwid` `--fw-list` `--export`
+- 切槽工具（`slot_tool.py`）：`--detect` `--slot-status` `--scan` `--diag` `--auto-a/b` `--dump-gpt` `--backup-part`
+- 主菜单**鲜红风险框**：14 条"操作 → 后果"
+- 高通 HWID 对照表（`hwid_table.json`）
+- 机型档案（`devices.json`）
+- 121 项回归测试（`tests/verify.py`），不需要真机
+
+### 性能
+
+- 清屏改 ANSI 序列，不再 fork `cmd.exe`（Windows 每次省 150–400 ms）
+- 设备检测加 4 秒 TTL 缓存（Windows 上 PowerShell 查询从 300 ms–3 s 降到 0.02 ms）
+- 平台识别加 5 秒 TTL 缓存
+- `capabilities.json` 首次解析后落 pickle（mtime+size 校验），二次加载约 2 ms
+- `--scan` / `--diag` 在无法确认设备时用 12 秒超时，不再白等 45 秒
+- 启动时后台预热缓存，切页无感
+
+### 修复
+
+- `--item` 越界 / 非数字格式 → 由 Traceback 改为友好提示并返回 2
+- `--search` 缺关键词 → 同上
+- `--rollback ""` 空路径 → 原来会落回 TUI 卡住，改为用法提示
+- `--export` 未知格式 → 原来静默导出 json，改为拒绝
+- `--backup-part` **路径穿越**：`../../etc/passwd` 会写到上层目录 → 加分区名白名单
+- `--backup-part ""` 空值 → 原来继续走流程，改为拦截
+- `--memory` 非法值 → 加 `choices` 限制
+- `PlayKit.exe --item 9.2` 参数被吞 → `sitecustomize.py` 改为支持 argv
+- 从 site 阶段 `raise SystemExit` 触发 `Fatal Python error` → 改 `os._exit()`
+- 组页详情是另一份内联实现（缺编号/复制/执行）→ 改为统一调用 `item()`
+- `wid()` 把框线（`─│┌┐`）当双宽 → 改按 `unicodedata.east_asian_width`
+- 两条 `shell=True` 收敛为参数列表
+
+### 已知限制
+
+- Windows 未在真机验证（ANSI 清屏 / `CREATE_NO_WINDOW` / `chcp` 按 API 实现）
+- 切槽与 EDL 流程用 `FAKE_STORE` + `FAKE_9008=1` 模拟，未接真机
+- 高通免授权补丁只对部分早期芯片有效，8 Gen 1 之后基本失效

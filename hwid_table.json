@@ -1,0 +1,2794 @@
+{
+ "0000000000000000": {
+  "count": 161,
+  "pkhash": [
+   "01ab9892b3ea046e",
+   "01cd23062a7ec6fa",
+   "0247c39180b4d9c4",
+   "041e79f9d25c0ec5",
+   "06513b56f7f06be9",
+   "068a7ed25e47574d",
+   "06af511250e0b74b",
+   "06e11f67f4480ee2",
+   "0adf1fda0f90b53a",
+   "0cacd16007a6d61d",
+   "0cd8b438fed2e1c4",
+   "0d9cc673abd822f0",
+   "0ef055b63e6daafc",
+   "0f60bb327fdcbb97",
+   "11668aec3e671e96",
+   "1359854a448834ab",
+   "1532c1fa086364a5",
+   "1638bbe3136140c4",
+   "1707d313228fa175",
+   "1893478cc39eef5e",
+   "1b14cfdf47441d6e",
+   "1b86c3580ea1ff69",
+   "1bc75bf29d0d104a",
+   "1e84a6eb250bdb51",
+   "1eb247595b9b6110",
+   "1f93564871c1bca3",
+   "206e9322385b0fd7",
+   "21067abdc7c08580",
+   "22a4aeec877eec4b",
+   "22cc998b813386f7",
+   "2719a1a37de69327",
+   "275f77357ba3c92b",
+   "29df255096615cc1",
+   "2ae3dd7d72a03948",
+   "2d0d8d746be1e1b9",
+   "2ec22142a340cdad",
+   "3595623a2bb41e61",
+   "36ab39f7ddad4369",
+   "3894e7963764f28f",
+   "3961b3f10b80a2a8",
+   "3ba937416312a18b",
+   "3bf0cdfb6887db1f",
+   "3ca3332e27061b23",
+   "3d988ce2e52b1213",
+   "3e5a2acab7af17d2",
+   "3e75fd6332dc3d46",
+   "3eda87c4c0c2ce2e",
+   "4041e9db17c18262",
+   "432393cdca13a11e",
+   "43476023ea1ac127",
+   "435ccf57b5e767ed",
+   "47ca875a3a0a9151",
+   "482592921e4f1fab",
+   "4adaa7e385aee1e2",
+   "4da62bd6efba7e9f",
+   "4f1ae492d394ddd9",
+   "4f93b12822aa9c05",
+   "514ccec73cf6469a",
+   "5166f02e662396c5",
+   "5389c31530d22870",
+   "54c599523f3e7476",
+   "55d2247eb374e3cb",
+   "596f8c9ea6f55269",
+   "5b4d174f70511c01",
+   "5cb6223b2dcd6784",
+   "63471de518e5f773",
+   "638230ef4c3396f6",
+   "6755ff6f60e7ba66",
+   "6a335000abc053c2",
+   "6abdee64e2e18859",
+   "6b1e4824e9c4be53",
+   "6ea05341813ecdf0",
+   "6f055ecdae0ce750",
+   "6f9fd817aee0d9d3",
+   "6ff5948be87d91dd",
+   "71ee7f2ae5936b28",
+   "731a5f298aa1e825",
+   "73813896f819a064",
+   "7546c10752350562",
+   "7592af9f673b52f9",
+   "773e22f4a4911462",
+   "779dbf5ee81427a7",
+   "7a56819cec0dd9b6",
+   "7c57768cd517f902",
+   "7d5fbf1c6b6105c3",
+   "7f6f2a51627d7062",
+   "7ffbd65f7aeb7aec",
+   "81ac6acd3ff211c8",
+   "81c8d2614c54088b",
+   "877bd938261c9ace",
+   "87c7884dc22702c4",
+   "8a07b71e6f70fed9",
+   "8a2a659c0feb8e13",
+   "8b5cf7cd4f95d0ff",
+   "8dd1a6264a89d7f2",
+   "8de5cb2830e00f37",
+   "8e966ac2b4e9ca41",
+   "8efb9dc6e3ff55f8",
+   "93cbb0da06e694b1",
+   "942e88f60daff431",
+   "94cd092b77f5d7c9",
+   "98a910618c269d84",
+   "98fdbc6dda8a85a1",
+   "999c8ff09a8f53dd",
+   "99ae178b96720bf3",
+   "9ad210461e41e91a",
+   "9b337dea19243e5a",
+   "9c4f598101ca0e87",
+   "9cf3df6ef13ef586",
+   "9e75e03f5d2dbbe5",
+   "9fa110bffe90e4e9",
+   "a2c781ec076e1a98",
+   "a2f8675e7d92d5e5",
+   "a74b29c7842a5c51",
+   "a8afb257c5af69c3",
+   "ab0a9e785e143291",
+   "b01193679ab2eac7",
+   "b0a2d6d32c361f43",
+   "b222990c0bb2a747",
+   "b435a01fc18a5c72",
+   "b53fb23d1953decb",
+   "b5d8268bdde22e38",
+   "b655671ae27c0d49",
+   "bd1fd6f1b4da1239",
+   "bd65d9475cbd3924",
+   "bdaf51b59ba21d8a",
+   "bf1873dc45629b51",
+   "c1a27acac5b92e6c",
+   "c1b4e8127fd710c4",
+   "c1c9484cb6850c1d",
+   "c33b17f51dd5df46",
+   "c39a5b1d9f0cc90b",
+   "c64624a0fa3bb84d",
+   "c78c4fdd6e3fb35b",
+   "c8b920da2f6a31ca",
+   "caf8eb4fbd6aa267",
+   "cefdae1b2a8a7de7",
+   "d1079b3b899697c1",
+   "d2afb6104ceddf0a",
+   "d506d752b9f0fcbc",
+   "d565a5b160c8957d",
+   "d58522cd602a501c",
+   "d60de023930869bc",
+   "d9357db88795b5a8",
+   "dcd5377d282b0f57",
+   "dfbd0802e0a39d2e",
+   "e45c1b49a272f7ca",
+   "f00aa1f9f750d3f6",
+   "f2ec7eed25dc6f3b",
+   "f531ebdb065da24f",
+   "f5e1fefd3876c7f8",
+   "f9dafa530b0b90eb",
+   "fa452f8cc5060845",
+   "fae2894cb8211fe9",
+   "fbdb288a39196a06",
+   "fcadfb907b7b36b3",
+   "fcc903b716070f40",
+   "ffa1ca4b15905ccf"
+  ],
+  "example": "0000000000000000_6ff5948be87d91dd_fhprg.bin"
+ },
+ "0000000000020000": {
+  "count": 2,
+  "pkhash": [
+   "467f3020c4cc788d"
+  ],
+  "example": "0000000000020000_467f3020c4cc788d_fhprg_op10pro.bin"
+ },
+ "0000000000030000": {
+  "count": 3,
+  "pkhash": [
+   "467f3020c4cc788d"
+  ],
+  "example": "0000000000030000_467f3020c4cc788d_fhprg.bin"
+ },
+ "0000000000040000": {
+  "count": 5,
+  "pkhash": [
+   "0c7b0b08967bf024",
+   "37c0cdff175f238e",
+   "4c5806ac3f959565",
+   "73fd3619a74ac619",
+   "dff7dda29c8c49b1"
+  ],
+  "example": "0000000000040000_0c7b0b08967bf024_fhprg.bin"
+ },
+ "0000000000200000": {
+  "count": 22,
+  "pkhash": [
+   "18f91cb107db16e7",
+   "27fe520d8259d21a",
+   "320ecd66fba7f9b1",
+   "371ab117a61d3a6b",
+   "3dc5046245345178",
+   "4c0bf2437898c38e",
+   "57221a57066a14e0",
+   "57d5a124fe695106",
+   "585960a380533c2c",
+   "59cd3adfeeaf8f87",
+   "614c3cb6fe8bfee0",
+   "7e8ac4ee8d27363b",
+   "91c8c704d7fe059c",
+   "a0da75f4d371356f",
+   "adc06624e8eb216d",
+   "b64fa0e813ee4321",
+   "b6c0a48e991a5d86",
+   "bf7bae5174035818",
+   "c233729767656b6e",
+   "d6bd96b0682ee88a",
+   "ecdb07230e7294df",
+   "fbbe8b4ecf70b56c"
+  ],
+  "example": "0000000000200000_18f91cb107db16e7_fhprg.bin"
+ },
+ "0000000000290026": {
+  "count": 1,
+  "pkhash": [
+   "38c9de55ae9e87f4"
+  ],
+  "example": "0000000000290026_38c9de55ae9e87f4_fhprg.bin"
+ },
+ "0000000000400000": {
+  "count": 1,
+  "pkhash": [
+   "356d5d5e9b67b6f8"
+  ],
+  "example": "0000000000400000_356d5d5e9b67b6f8_fhprg.bin"
+ },
+ "000000000040000a": {
+  "count": 1,
+  "pkhash": [
+   "8c4fbf35c0157a63"
+  ],
+  "example": "000000000040000a_8c4fbf35c0157a63_fhprg_thinksmart_view_plus.bin"
+ },
+ "0000000000510000": {
+  "count": 4,
+  "pkhash": [
+   "22f415bec935e3cb",
+   "401e4aff39a09344",
+   "adec891ca335ff17"
+  ],
+  "example": "0000000000510000_22f415bec935e3cb_fhprg_op_n30.bin"
+ },
+ "0000000000514d6d": {
+  "count": 1,
+  "pkhash": [
+   "7c15a98db4e70963"
+  ],
+  "example": "0000000000514d6d_7c15a98db4e70963_fhprg.bin"
+ },
+ "0000000000515152": {
+  "count": 1,
+  "pkhash": [
+   "07b00c8737956b3d"
+  ],
+  "example": "0000000000515152_07b00c8737956b3d_fhprg_dre8t.bin"
+ },
+ "0000000000515192": {
+  "count": 1,
+  "pkhash": [
+   "37cf317812121fed"
+  ],
+  "example": "0000000000515192_37cf317812121fed_fhprg_opn100.bin"
+ },
+ "0000000000515198": {
+  "count": 2,
+  "pkhash": [
+   "2354228eebcbc203"
+  ],
+  "example": "0000000000515198_2354228eebcbc203_fhprg_op_n10tmo.bin"
+ },
+ "0000000000720000": {
+  "count": 3,
+  "pkhash": [
+   "1bebe3863a6781db"
+  ],
+  "example": "0000000000720000_1bebe3863a6781db_fhprg_edlauth.bin"
+ },
+ "0000000000730003": {
+  "count": 1,
+  "pkhash": [
+   "a7df36ffd7ab557c"
+  ],
+  "example": "0000000000730003_a7df36ffd7ab557c_fhprg_vivo_pd2020.bin"
+ },
+ "0000000001a30000": {
+  "count": 1,
+  "pkhash": [
+   "67c29701b13fa130"
+  ],
+  "example": "0000000001a30000_67c29701b13fa130_fhprg.bin"
+ },
+ "0000000001a40003": {
+  "count": 1,
+  "pkhash": [
+   "1816101f1302cf63"
+  ],
+  "example": "0000000001a40003_1816101f1302cf63_fhprg.bin"
+ },
+ "0000000002e80000": {
+  "count": 7,
+  "pkhash": [
+   "223641bb5921654e",
+   "3fa6dafcf252b033",
+   "467f3020c4cc788d",
+   "974359c4290cac7f",
+   "abbcc86fe393b13d",
+   "c494ed638cda0460",
+   "f68487e8e9537646"
+  ],
+  "example": "0000000002e80000_223641bb5921654e_fhprg.bin"
+ },
+ "000320e100000000": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "000320e100000000_cc3153a80293939b_fhprg_nand_sim7080.elf"
+ },
+ "000320e10000a069": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "000320e10000a069_cc3153a80293939b_enprg9x55p.bin"
+ },
+ "0003e0e100000000": {
+  "count": 1,
+  "pkhash": [
+   "349ca0bcffe2bcc5"
+  ],
+  "example": "0003e0e100000000_349ca0bcffe2bcc5_fhprg_peek.bin"
+ },
+ "000460e100000000": {
+  "count": 13,
+  "pkhash": [
+   "57158eaf1814d78f",
+   "60ba997fef6da9f0",
+   "60be3e96593bd105",
+   "7c6dca9bf5674291",
+   "8cb593f251fb2bdd",
+   "90864ecb91f86a1c",
+   "986c77a37680ea98",
+   "99c8c13e374c34d8",
+   "b77e94657e8ad917",
+   "cab02552dc28f562",
+   "cc3153a80293939b",
+   "da758fd52632ba66",
+   "ddb33f2a320b3536"
+  ],
+  "example": "000460e100000000_cab02552dc28f562_fhprg_peek.bin"
+ },
+ "000460e100007705": {
+  "count": 1,
+  "pkhash": [
+   "adcb7c0b68663755"
+  ],
+  "example": "000460e100007705_adcb7c0b68663755_fhprg_peek.bin"
+ },
+ "000460e100040000": {
+  "count": 3,
+  "pkhash": [
+   "168d0bad52b5d5cb",
+   "3ab733d167600d9d",
+   "404d181e75af65a8"
+  ],
+  "example": "000460e100040000_168d0bad52b5d5cb_fhprg_peek.bin"
+ },
+ "000460e100110022": {
+  "count": 2,
+  "pkhash": [
+   "032a43cc8d3e2d3b",
+   "0a1fd0c71592505d"
+  ],
+  "example": "000460e100110022_032a43cc8d3e2d3b_fhprg_peek.bin"
+ },
+ "000460e100150021": {
+  "count": 1,
+  "pkhash": [
+   "6bc369511da9cadb"
+  ],
+  "example": "000460e100150021_6bc369511da9cadb_fhprg_peek.bin"
+ },
+ "000460e100200000": {
+  "count": 1,
+  "pkhash": [
+   "bd9277227da2ea0a"
+  ],
+  "example": "000460e100200000_bd9277227da2ea0a_fhprg_peek.bin"
+ },
+ "000460e100290021": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "000460e100290021_cc3153a80293939b_fhprg_peek.bin"
+ },
+ "000460e101380000": {
+  "count": 1,
+  "pkhash": [
+   "40e4aeba3491dade"
+  ],
+  "example": "000460e101380000_40e4aeba3491dade_fhprg_peek.bin"
+ },
+ "000460e103680000": {
+  "count": 1,
+  "pkhash": [
+   "ba3906237561c8b3"
+  ],
+  "example": "000460e103680000_ba3906237561c8b3_fhprg_peek.bin"
+ },
+ "000460e1143a8953": {
+  "count": 1,
+  "pkhash": [
+   "18000eb7c3a236d5"
+  ],
+  "example": "000460e1143a8953_18000eb7c3a236d5_fhprg_peek.bin"
+ },
+ "000460e115900001": {
+  "count": 1,
+  "pkhash": [
+   "85c752ebecd1b0e6"
+  ],
+  "example": "000460e115900001_85c752ebecd1b0e6_fhprg_peek.bin"
+ },
+ "000460e120161721": {
+  "count": 2,
+  "pkhash": [
+   "802156631e5e856b"
+  ],
+  "example": "000460e120161721_802156631e5e856b_fhprg_peek.bin"
+ },
+ "000480e100000000": {
+  "count": 3,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "000480e100000000_cc3153a80293939b_fhprg_9x07.mbn"
+ },
+ "0004f0e100000000": {
+  "count": 10,
+  "pkhash": [
+   "1a4eb7a66e3be7f8",
+   "1a6ba5b80b9e7811",
+   "49d087ca08c6e2ca",
+   "57158eaf1814d78f",
+   "60ba997fef6da9f0",
+   "7c6dca9bf5674291",
+   "8008b2cd7b7e36f1",
+   "cab02552dc28f562",
+   "ef11472d27ef4bc5",
+   "f5f4192a33b28309"
+  ],
+  "example": "0004f0e100000000_8008b2cd7b7e36f1_fhprg_peek.bin"
+ },
+ "0004f0e100007705": {
+  "count": 2,
+  "pkhash": [
+   "9091aa8251decb88",
+   "adcb7c0b68663755"
+  ],
+  "example": "0004f0e100007705_9091aa8251decb88_fhprg_peek.bin"
+ },
+ "0004f0e100007a2a": {
+  "count": 1,
+  "pkhash": [
+   "99c8c13e374c34d8"
+  ],
+  "example": "0004f0e100007a2a_99c8c13e374c34d8_fhprg_peek.bin"
+ },
+ "0004f0e100010001": {
+  "count": 1,
+  "pkhash": [
+   "ad38beb6615ba7fb"
+  ],
+  "example": "0004f0e100010001_ad38beb6615ba7fb_fhprg_peek.bin"
+ },
+ "0004f0e100150041": {
+  "count": 1,
+  "pkhash": [
+   "6bc369511da9cadb"
+  ],
+  "example": "0004f0e100150041_6bc369511da9cadb_fhprg_peek.bin"
+ },
+ "0004f0e100150042": {
+  "count": 1,
+  "pkhash": [
+   "6bc369511da9cadb"
+  ],
+  "example": "0004f0e100150042_6bc369511da9cadb_fhprg_peek.bin"
+ },
+ "0004f0e100420020": {
+  "count": 1,
+  "pkhash": [
+   "3353db25b14df962"
+  ],
+  "example": "0004f0e100420020_3353db25b14df962_fhprg_peek.bin"
+ },
+ "0004f0e103680000": {
+  "count": 1,
+  "pkhash": [
+   "a3ae63a6013eaeb7"
+  ],
+  "example": "0004f0e103680000_a3ae63a6013eaeb7_fhprg_peek.bin"
+ },
+ "0004f0e112340001": {
+  "count": 1,
+  "pkhash": [
+   "fbd4de360136046b"
+  ],
+  "example": "0004f0e112340001_fbd4de360136046b_fhprg_peek.bin"
+ },
+ "0004f0e1143a8937": {
+  "count": 1,
+  "pkhash": [
+   "18000eb7c3a236d5"
+  ],
+  "example": "0004f0e1143a8937_18000eb7c3a236d5_fhprg_peek.bin"
+ },
+ "0004f0e115200001": {
+  "count": 1,
+  "pkhash": [
+   "c385a51ceab568a1"
+  ],
+  "example": "0004f0e115200001_c385a51ceab568a1_fhprg_peek.bin"
+ },
+ "0004f0e12016a239": {
+  "count": 1,
+  "pkhash": [
+   "ad38beb6615ba7fb"
+  ],
+  "example": "0004f0e12016a239_ad38beb6615ba7fb_fhprg_peek.bin"
+ },
+ "000510e100040000": {
+  "count": 2,
+  "pkhash": [
+   "326ebefc44ff5adc",
+   "cd6f6cb8100eb576"
+  ],
+  "example": "000510e100040000_326ebefc44ff5adc_fhprg_peek.bin"
+ },
+ "000510e100150063": {
+  "count": 1,
+  "pkhash": [
+   "0c4261f370982e1f"
+  ],
+  "example": "000510e100150063_0c4261f370982e1f_fhprg_peek_leo_l09s.bin"
+ },
+ "000520e100000000": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "000520e100000000_cc3153a80293939b_fhprg_peek.bin"
+ },
+ "000520e100150063": {
+  "count": 1,
+  "pkhash": [
+   "0c4261f370982e1f"
+  ],
+  "example": "000520e100150063_0c4261f370982e1f_fhprg_peek_huawei_watch2lite.bin"
+ },
+ "000520e100510000": {
+  "count": 1,
+  "pkhash": [
+   "c8b4fe1cd7221f88"
+  ],
+  "example": "000520e100510000_c8b4fe1cd7221f88_fhprg_peek.bin"
+ },
+ "000550e100000000": {
+  "count": 2,
+  "pkhash": [
+   "92242cf8f6fad111",
+   "ddb33f2a320b3536"
+  ],
+  "example": "000550e100000000_ddb33f2a320b3536_fhprg_peek.bin"
+ },
+ "000560e100000000": {
+  "count": 10,
+  "pkhash": [
+   "1a6ba5b80b9e7811",
+   "2eaa84eed250b21c",
+   "49d087ca08c6e2ca",
+   "4bc6a094d433f49f",
+   "57158eaf1814d78f",
+   "60ba997fef6da9f0",
+   "92242cf8f6fad111",
+   "ddb33f2a320b3536",
+   "f5f4192a33b28309"
+  ],
+  "example": "000560e100000000_49d087ca08c6e2ca_fhprg_peek.bin"
+ },
+ "000560e100007705": {
+  "count": 1,
+  "pkhash": [
+   "adcb7c0b68663755"
+  ],
+  "example": "000560e100007705_adcb7c0b68663755_fhprg_peek.bin"
+ },
+ "000560e100040000": {
+  "count": 6,
+  "pkhash": [
+   "168d0bad52b5d5cb",
+   "43b4a0710e00b0b0",
+   "5e051af9d9a59ad3",
+   "9764995d53559360",
+   "9ce8065ce3f8ab88",
+   "ebff61216378436b"
+  ],
+  "example": "000560e100040000_168d0bad52b5d5cb_fhprg_peek.bin"
+ },
+ "000560e10015003a": {
+  "count": 1,
+  "pkhash": [
+   "6bc369511da9cadb"
+  ],
+  "example": "000560e10015003a_6bc369511da9cadb_fhprg_peek.bin"
+ },
+ "000560e100200000": {
+  "count": 2,
+  "pkhash": [
+   "9299a622487a9a04",
+   "a5bc77181d20c21d"
+  ],
+  "example": "000560e100200000_9299a622487a9a04_fhprg.bin"
+ },
+ "000560e100420049": {
+  "count": 1,
+  "pkhash": [
+   "26f93e0bf4c11f91"
+  ],
+  "example": "000560e100420049_26f93e0bf4c11f91_fhprg_peek.bin"
+ },
+ "000560e100460066": {
+  "count": 1,
+  "pkhash": [
+   "247c073c6f9e3f5a"
+  ],
+  "example": "000560e100460066_247c073c6f9e3f5a_fhprg_peek.bin"
+ },
+ "000560e100480000": {
+  "count": 1,
+  "pkhash": [
+   "0dc319ba152db35e"
+  ],
+  "example": "000560e100480000_0dc319ba152db35e_fhprg_peek.bin"
+ },
+ "000560e103680000": {
+  "count": 1,
+  "pkhash": [
+   "acbcf5a73035aefb"
+  ],
+  "example": "000560e103680000_acbcf5a73035aefb_fhprg_peek.bin"
+ },
+ "000560e112340001": {
+  "count": 1,
+  "pkhash": [
+   "fbd4de360136046b"
+  ],
+  "example": "000560e112340001_fbd4de360136046b_fhprg_peek.bin"
+ },
+ "000560e1143a8937": {
+  "count": 1,
+  "pkhash": [
+   "18000eb7c3a236d5"
+  ],
+  "example": "000560e1143a8937_18000eb7c3a236d5_fhprg_peek.bin"
+ },
+ "000560e12016a239": {
+  "count": 1,
+  "pkhash": [
+   "ad38beb6615ba7fb"
+  ],
+  "example": "000560e12016a239_ad38beb6615ba7fb_fhprg_peek.bin"
+ },
+ "0005e0e100010000": {
+  "count": 7,
+  "pkhash": [
+   "997d54715aadfd8d",
+   "a7b8b82545a98eca",
+   "d1e8fa656b6a744e",
+   "d6ab87bc95c89389",
+   "f8ab20526358c4fa"
+  ],
+  "example": "0005e0e100010000_d6ab87bc95c89389_fhprg.bin"
+ },
+ "0005e0e12a7041db": {
+  "count": 1,
+  "pkhash": [
+   "de7a7d5af049e2a6"
+  ],
+  "example": "0005e0e12a7041db_de7a7d5af049e2a6_fhprg_peek_op5.bin"
+ },
+ "0005f0e100000000": {
+  "count": 3,
+  "pkhash": [
+   "355d47f912fea0af",
+   "b155b8bf19297f47",
+   "cab02552dc28f562"
+  ],
+  "example": "0005f0e100000000_cab02552dc28f562_fhprg_peek.bin"
+ },
+ "0005f0e100040000": {
+  "count": 1,
+  "pkhash": [
+   "d1b89b1385b0db46"
+  ],
+  "example": "0005f0e100040000_d1b89b1385b0db46_fhprg_peek.bin"
+ },
+ "0005f0e10029003d": {
+  "count": 2,
+  "pkhash": [
+   "7be49b72f9e43372"
+  ],
+  "example": "0005f0e10029003d_7be49b72f9e43372_fhprg_peek_zenfone_ares.bin"
+ },
+ "0005f0e100310000": {
+  "count": 1,
+  "pkhash": [
+   "2cf7619a278d2607"
+  ],
+  "example": "0005f0e100310000_2cf7619a278d2607_fhprg_peek.bin"
+ },
+ "0005f0e110438996": {
+  "count": 1,
+  "pkhash": [
+   "18000eb7c3a236d5"
+  ],
+  "example": "0005f0e110438996_18000eb7c3a236d5_fhprg_peek.bin"
+ },
+ "0005f0e12a703db9": {
+  "count": 2,
+  "pkhash": [
+   "c0c66e278fe81226"
+  ],
+  "example": "0005f0e12a703db9_c0c66e278fe81226_fhprg_peek_op3t.bin"
+ },
+ "000660e100000000": {
+  "count": 3,
+  "pkhash": [
+   "60be3e96593bd105",
+   "986c77a37680ea98",
+   "ddb33f2a320b3536"
+  ],
+  "example": "000660e100000000_986c77a37680ea98_fhprg_peek.bin"
+ },
+ "000660e160008000": {
+  "count": 1,
+  "pkhash": [
+   "b9eca30dfea46934"
+  ],
+  "example": "000660e160008000_b9eca30dfea46934_fhprg_peek.bin"
+ },
+ "0006b0e100000000": {
+  "count": 4,
+  "pkhash": [
+   "1a6ba5b80b9e7811",
+   "57158eaf1814d78f",
+   "77a22b92a1bcd0c4",
+   "cf3c7ca0ebbed9ed"
+  ],
+  "example": "0006b0e100000000_1a6ba5b80b9e7811_fhprg_peek.bin"
+ },
+ "0006b0e100007705": {
+  "count": 1,
+  "pkhash": [
+   "adcb7c0b68663755"
+  ],
+  "example": "0006b0e100007705_adcb7c0b68663755_fhprg_peek.bin"
+ },
+ "0006b0e100040000": {
+  "count": 6,
+  "pkhash": [
+   "168d0bad52b5d5cb",
+   "5fe8a3597f29751f",
+   "9764995d53559360",
+   "fdac87167c2b5abd"
+  ],
+  "example": "0006b0e100040000_168d0bad52b5d5cb_fhprg_peek.bin"
+ },
+ "0006b0e100150040": {
+  "count": 1,
+  "pkhash": [
+   "6bc369511da9cadb"
+  ],
+  "example": "0006b0e100150040_6bc369511da9cadb_fhprg_peek.bin"
+ },
+ "0006b0e100150062": {
+  "count": 2,
+  "pkhash": [
+   "6bc369511da9cadb"
+  ],
+  "example": "0006b0e100150062_6bc369511da9cadb_fhprg_peek.bin"
+ },
+ "0006b0e100310000": {
+  "count": 1,
+  "pkhash": [
+   "2cf7619a278d2607"
+  ],
+  "example": "0006b0e100310000_2cf7619a278d2607_fhprg_peek.bin"
+ },
+ "0006b0e100420041": {
+  "count": 1,
+  "pkhash": [
+   "073e81231dae45ba"
+  ],
+  "example": "0006b0e100420041_073e81231dae45ba_fhprg_peek.bin"
+ },
+ "0006b0e100420046": {
+  "count": 1,
+  "pkhash": [
+   "5e3cd04abee1a2d0"
+  ],
+  "example": "0006b0e100420046_5e3cd04abee1a2d0_fhprg_peek.bin"
+ },
+ "0006b0e103680000": {
+  "count": 1,
+  "pkhash": [
+   "77a0a50b6c8fabb4"
+  ],
+  "example": "0006b0e103680000_77a0a50b6c8fabb4_fhprg_peek.bin"
+ },
+ "0006b0e12a96e460": {
+  "count": 1,
+  "pkhash": [
+   "4ae342885d44662f"
+  ],
+  "example": "0006b0e12a96e460_4ae342885d44662f_fhprg_peek.bin"
+ },
+ "0007d0e100000000": {
+  "count": 2,
+  "pkhash": [
+   "36c886068d9a6634",
+   "cc3153a80293939b"
+  ],
+  "example": "0007d0e100000000_36c886068d9a6634_enprg9x60p_tlt.bin"
+ },
+ "0007f0e100000000": {
+  "count": 3,
+  "pkhash": [
+   "959b8d0549ef41be",
+   "cc3153a80293939b",
+   "d9357db88795b5a8"
+  ],
+  "example": "0007f0e100000000_cc3153a80293939b_fhprg_9x65_sdx20_quectel_em12_peek.bin"
+ },
+ "000860e100000000": {
+  "count": 2,
+  "pkhash": [
+   "1a4eb7a66e3be7f8",
+   "1a6ba5b80b9e7811"
+  ],
+  "example": "000860e100000000_1a4eb7a66e3be7f8_fhprg_peek.bin"
+ },
+ "000860e100040000": {
+  "count": 1,
+  "pkhash": [
+   "168d0bad52b5d5cb"
+  ],
+  "example": "000860e100040000_168d0bad52b5d5cb_fhprg_peek.bin"
+ },
+ "000860e103680000": {
+  "count": 1,
+  "pkhash": [
+   "90889ad5bc9c66d3"
+  ],
+  "example": "000860e103680000_90889ad5bc9c66d3_fhprg_peek.bin"
+ },
+ "0008b0e100010000": {
+  "count": 6,
+  "pkhash": [
+   "6c1ed0375298d9a4",
+   "82ddd92611bdfac8",
+   "a20f3e22ee2a58da",
+   "acb465293769a1c7",
+   "c924a35f39ce1cdd",
+   "dd7c5f2e53176bee"
+  ],
+  "example": "0008b0e100010000_acb465293769a1c7_fhprg.bin"
+ },
+ "0008b0e100310000": {
+  "count": 1,
+  "pkhash": [
+   "1030cd12ce708f29"
+  ],
+  "example": "0008b0e100310000_1030cd12ce708f29_fhprg.bin"
+ },
+ "0008b0e10051459b": {
+  "count": 1,
+  "pkhash": [
+   "dd7c5f2e53176bee"
+  ],
+  "example": "0008b0e10051459b_dd7c5f2e53176bee_fhprg_op6t.bin"
+ },
+ "0008b0e100720000": {
+  "count": 1,
+  "pkhash": [
+   "c924a35f39ce1cdd"
+  ],
+  "example": "0008b0e100720000_c924a35f39ce1cdd_fhprg_edlauth_poco_f1.bin"
+ },
+ "0008c0e100010000": {
+  "count": 10,
+  "pkhash": [
+   "172aff6024730ca1",
+   "1b55c83cc1c00f4f",
+   "982b2ece2e68f82c",
+   "a7b8b82545a98eca",
+   "c0806e891f7d5537",
+   "f8ab20526358c4fa",
+   "fd27e15ff63fdd68"
+  ],
+  "example": "0008c0e100010000_172aff6024730ca1_fhprg.bin"
+ },
+ "0008c0e100720000": {
+  "count": 1,
+  "pkhash": [
+   "a7b8b82545a98eca"
+  ],
+  "example": "0008c0e100720000_a7b8b82545a98eca_fhprg_edlauth.bin"
+ },
+ "0008e0e100000000": {
+  "count": 1,
+  "pkhash": [
+   "afca69d4235117e5"
+  ],
+  "example": "0008e0e100000000_afca69d4235117e5_fhprg.bin"
+ },
+ "000910e100010000": {
+  "count": 1,
+  "pkhash": [
+   "13d7a19aeb74fb1c"
+  ],
+  "example": "000910e100010000_13d7a19aeb74fb1c_fhprg.bin"
+ },
+ "000910e100720000": {
+  "count": 1,
+  "pkhash": [
+   "c924a35f39ce1cdd"
+  ],
+  "example": "000910e100720000_c924a35f39ce1cdd_fhprg_edlauth.bin"
+ },
+ "000930e100010000": {
+  "count": 2,
+  "pkhash": [
+   "13d7a19aeb74fb1c",
+   "a7b8b82545a98eca"
+  ],
+  "example": "000930e100010000_13d7a19aeb74fb1c_fhprg.bin"
+ },
+ "000930e100720000": {
+  "count": 1,
+  "pkhash": [
+   "a7b8b82545a98eca"
+  ],
+  "example": "000930e100720000_a7b8b82545a98eca_fhprg_peek.bin"
+ },
+ "000940e100000000": {
+  "count": 2,
+  "pkhash": [
+   "1067e9ae286872c1",
+   "90a61085ae2a9e8a"
+  ],
+  "example": "000940e100000000_90a61085ae2a9e8a_fhprg_peek.bin"
+ },
+ "000940e100000100": {
+  "count": 2,
+  "pkhash": [
+   "e59c064e19c13b2c"
+  ],
+  "example": "000940e100000100_e59c064e19c13b2c_fhprg_peek.bin"
+ },
+ "000940e100420050": {
+  "count": 4,
+  "pkhash": [
+   "1357fdaeabb7becb",
+   "77101cea7db89585",
+   "7fcdbae6d1b9526f"
+  ],
+  "example": "000940e100420050_7fcdbae6d1b9526f_fhprg.bin"
+ },
+ "000940e100900000": {
+  "count": 1,
+  "pkhash": [
+   "ac642ebfa99abb54"
+  ],
+  "example": "000940e100900000_ac642ebfa99abb54_fhprg_peek.bin"
+ },
+ "000940e101390000": {
+  "count": 1,
+  "pkhash": [
+   "911b8f01c36f8a87"
+  ],
+  "example": "000940e101390000_911b8f01c36f8a87_fhprg_peek.bin"
+ },
+ "000940e101390001": {
+  "count": 1,
+  "pkhash": [
+   "911b8f01c36f8a87"
+  ],
+  "example": "000940e101390001_911b8f01c36f8a87_fhprg_peek.bin"
+ },
+ "000940e101390002": {
+  "count": 1,
+  "pkhash": [
+   "911b8f01c36f8a87"
+  ],
+  "example": "000940e101390002_911b8f01c36f8a87_fhprg_peek.bin"
+ },
+ "000950e100200000": {
+  "count": 1,
+  "pkhash": [
+   "27fe520d8259d21a"
+  ],
+  "example": "000950e100200000_27fe520d8259d21a_fhprg.bin"
+ },
+ "000950e100720000": {
+  "count": 1,
+  "pkhash": [
+   "1bebe3863a6781db"
+  ],
+  "example": "000950e100720000_1bebe3863a6781db_fhprg_edlauth.bin"
+ },
+ "000950e100730003": {
+  "count": 1,
+  "pkhash": [
+   "a7df36ffd7ab557c"
+  ],
+  "example": "000950e100730003_a7df36ffd7ab557c_fhprg.bin"
+ },
+ "000950e102e80000": {
+  "count": 2,
+  "pkhash": [
+   "0910896970477138",
+   "f68487e8e9537646"
+  ],
+  "example": "000950e102e80000_0910896970477138_fhprg.bin"
+ },
+ "000970e100000000": {
+  "count": 4,
+  "pkhash": [
+   "3e84b8be95bb4d18",
+   "4a490d2fd467ae3f",
+   "959b8d0549ef41be",
+   "d9357db88795b5a8"
+  ],
+  "example": "000970e100000000_3e84b8be95bb4d18_fhprg.bin"
+ },
+ "0009a0e100000000": {
+  "count": 5,
+  "pkhash": [
+   "05f06ba44eeb2abd",
+   "2440693284962ae0",
+   "57158eaf1814d78f",
+   "60ba997fef6da9f0",
+   "c07ff9fe7a808082"
+  ],
+  "example": "0009a0e100000000_c07ff9fe7a808082_fhprg_peek.bin"
+ },
+ "0009a0e100007705": {
+  "count": 1,
+  "pkhash": [
+   "adcb7c0b68663755"
+  ],
+  "example": "0009a0e100007705_adcb7c0b68663755_fhprg_peek.bin"
+ },
+ "0009a0e100040000": {
+  "count": 1,
+  "pkhash": [
+   "168d0bad52b5d5cb"
+  ],
+  "example": "0009a0e100040000_168d0bad52b5d5cb_fhprg_peek.bin"
+ },
+ "0009a0e100150065": {
+  "count": 1,
+  "pkhash": [
+   "6bc369511da9cadb"
+  ],
+  "example": "0009a0e100150065_6bc369511da9cadb_fhprg_peek.bin"
+ },
+ "0009a0e100200000": {
+  "count": 6,
+  "pkhash": [
+   "11ac510c97c59fad",
+   "2935a083abf25fdf",
+   "2a9630bd810ba7b6",
+   "6219ee1e89d69f88",
+   "c8c8dd565bf1d840",
+   "e7eb382117496ca8"
+  ],
+  "example": "0009a0e100200000_11ac510c97c59fad_fhprg.bin"
+ },
+ "0009a0e100400000": {
+  "count": 1,
+  "pkhash": [
+   "655c40ed0db5e799"
+  ],
+  "example": "0009a0e100400000_655c40ed0db5e799_fhprg_peek.bin"
+ },
+ "0009a0e100430000": {
+  "count": 1,
+  "pkhash": [
+   "7c6dca9bf5674291"
+  ],
+  "example": "0009a0e100430000_7c6dca9bf5674291_fhprg_peek.bin"
+ },
+ "0009a0e1013d0002": {
+  "count": 1,
+  "pkhash": [
+   "bf0bf8ad8467756b"
+  ],
+  "example": "0009a0e1013d0002_bf0bf8ad8467756b_fhprg_peek.bin"
+ },
+ "0009a0e103680000": {
+  "count": 1,
+  "pkhash": [
+   "1133d8b74398644e"
+  ],
+  "example": "0009a0e103680000_1133d8b74398644e_fhprg_peek.bin"
+ },
+ "000a50e100000000": {
+  "count": 2,
+  "pkhash": [
+   "d40eee56f3194665",
+   "f7251caba930a62b"
+  ],
+  "example": "000a50e100000000_f7251caba930a62b_fhprg.bin"
+ },
+ "000a50e100040000": {
+  "count": 2,
+  "pkhash": [
+   "776c7351dc296c9f",
+   "f6207f99a510c6d2"
+  ],
+  "example": "000a50e100040000_776c7351dc296c9f_fhprg_zte_neva.bin"
+ },
+ "000a50e100200000": {
+  "count": 7,
+  "pkhash": [
+   "0b5b6478293ddf9c",
+   "3b0b67354f55dde5",
+   "3fd28b75e2557c5d",
+   "45d5b07d5a34cd8c",
+   "ab28f20cfb2bd9fe"
+  ],
+  "example": "000a50e100200000_0b5b6478293ddf9c_fhprg.bin"
+ },
+ "000a50e100290025": {
+  "count": 1,
+  "pkhash": [
+   "7e5acfff90370967"
+  ],
+  "example": "000a50e100290025_7e5acfff90370967_fhprg_zs660kl.bin"
+ },
+ "000a50e10029003c": {
+  "count": 2,
+  "pkhash": [
+   "ec70ff124179a138"
+  ],
+  "example": "000a50e10029003c_ec70ff124179a138_fhprg_asus_zs630kl.bin"
+ },
+ "000a50e100310000": {
+  "count": 1,
+  "pkhash": [
+   "e746e34f737403f4"
+  ],
+  "example": "000a50e100310000_e746e34f737403f4_fhprg_lg_g8x.bin"
+ },
+ "000a50e100514985": {
+  "count": 1,
+  "pkhash": [
+   "2acf3a85fde334e2"
+  ],
+  "example": "000a50e100514985_2acf3a85fde334e2_fhprg_op7t.bin"
+ },
+ "000a50e100720000": {
+  "count": 3,
+  "pkhash": [
+   "1bebe3863a6781db"
+  ],
+  "example": "000a50e100720000_1bebe3863a6781db_fhprg_edlauth.bin"
+ },
+ "000ac0e100000000": {
+  "count": 1,
+  "pkhash": [
+   "7be49b72f9e43372"
+  ],
+  "example": "000ac0e100000000_7be49b72f9e43372_fhprg_asus_peek.bin"
+ },
+ "000b70e100200000": {
+  "count": 1,
+  "pkhash": [
+   "620d3430ed21af31"
+  ],
+  "example": "000b70e100200000_620d3430ed21af31_fhprg.bin"
+ },
+ "000b80e100000000": {
+  "count": 1,
+  "pkhash": [
+   "d40eee56f3194665"
+  ],
+  "example": "000b80e100000000_d40eee56f3194665_FHPRG.bin"
+ },
+ "000b80e100020000": {
+  "count": 1,
+  "pkhash": [
+   "467f3020c4cc788d"
+  ],
+  "example": "000b80e100020000_467f3020c4cc788d_fhprg.bin"
+ },
+ "000b80e100200000": {
+  "count": 1,
+  "pkhash": [
+   "bd0eb2e36a4b2881"
+  ],
+  "example": "000b80e100200000_bd0eb2e36a4b2881_fhprg_sc8180xp.bin"
+ },
+ "000b90e1013d0002": {
+  "count": 1,
+  "pkhash": [
+   "bf0bf8ad8467756b"
+  ],
+  "example": "000b90e1013d0002_bf0bf8ad8467756b_fhprg_peek.bin"
+ },
+ "000ba0e100000000": {
+  "count": 2,
+  "pkhash": [
+   "6d6287d60bc71172",
+   "c451a1168ef5c7c7"
+  ],
+  "example": "000ba0e100000000_6d6287d60bc71172_fhprg_peek.bin"
+ },
+ "000ba0e100150067": {
+  "count": 1,
+  "pkhash": [
+   "6bc369511da9cadb"
+  ],
+  "example": "000ba0e100150067_6bc369511da9cadb_fhprg_peek.bin"
+ },
+ "000ba0e100720000": {
+  "count": 2,
+  "pkhash": [
+   "57158eaf1814d78f"
+  ],
+  "example": "000ba0e100720000_57158eaf1814d78f_fhprg_redmi7.bin"
+ },
+ "000ba0e102e80000": {
+  "count": 2,
+  "pkhash": [
+   "4aac65a9be0cf870"
+  ],
+  "example": "000ba0e102e80000_4aac65a9be0cf870_fhprg.bin"
+ },
+ "000ba0e106360666": {
+  "count": 1,
+  "pkhash": [
+   "dba08d9ef72e9e6c"
+  ],
+  "example": "000ba0e106360666_dba08d9ef72e9e6c_fhprg_peek.bin"
+ },
+ "000be0e100000000": {
+  "count": 2,
+  "pkhash": [
+   "311c8a50f07f9722",
+   "6c93b90a72c3db9e"
+  ],
+  "example": "000be0e100000000_6c93b90a72c3db9e_fhprg_peek.bin"
+ },
+ "000be0e100359571": {
+  "count": 1,
+  "pkhash": [
+   "06917d466c907e9f"
+  ],
+  "example": "000be0e100359571_06917d466c907e9f_fhprg_peek.bin"
+ },
+ "000be0e100420047": {
+  "count": 1,
+  "pkhash": [
+   "79fba8b6dc1f344d"
+  ],
+  "example": "000be0e100420047_79fba8b6dc1f344d_fhprg_peek.bin"
+ },
+ "000be0e10042004b": {
+  "count": 1,
+  "pkhash": [
+   "e143e5a12649d60d"
+  ],
+  "example": "000be0e10042004b_e143e5a12649d60d_fhprg_peek.bin"
+ },
+ "000bf0e100000000": {
+  "count": 3,
+  "pkhash": [
+   "1c1d2764050b110f",
+   "60ba997fef6da9f0",
+   "c85542d6fa31e4bf"
+  ],
+  "example": "000bf0e100000000_c85542d6fa31e4bf_fhprg_peek.bin"
+ },
+ "000bf0e100200000": {
+  "count": 3,
+  "pkhash": [
+   "383799df0e8f55d7",
+   "3cc959ac5b3364a4",
+   "fa605b326a48fcaa"
+  ],
+  "example": "000bf0e100200000_383799df0e8f55d7_fhprg.bin"
+ },
+ "000bf0e100359571": {
+  "count": 1,
+  "pkhash": [
+   "06917d466c907e9f"
+  ],
+  "example": "000bf0e100359571_06917d466c907e9f_fhprg_peek.bin"
+ },
+ "000bf0e100420048": {
+  "count": 1,
+  "pkhash": [
+   "a3462a4f75f7a98b"
+  ],
+  "example": "000bf0e100420048_a3462a4f75f7a98b_fhprg_peek.bin"
+ },
+ "000bf0e100430000": {
+  "count": 1,
+  "pkhash": [
+   "7c6dca9bf5674291"
+  ],
+  "example": "000bf0e100430000_7c6dca9bf5674291_fhprg_peek.bin"
+ },
+ "000bf0e100720000": {
+  "count": 1,
+  "pkhash": [
+   "57158eaf1814d78f"
+  ],
+  "example": "000bf0e100720000_57158eaf1814d78f_fhprg_edlauth_peek.bin"
+ },
+ "000c30e100000000": {
+  "count": 1,
+  "pkhash": [
+   "503b13f78c1e5374"
+  ],
+  "example": "000c30e100000000_503b13f78c1e5374_fhprg.bin"
+ },
+ "000c30e100310000": {
+  "count": 2,
+  "pkhash": [
+   "1030cd12ce708f29",
+   "e746e34f737403f4"
+  ],
+  "example": "000c30e100310000_1030cd12ce708f29_fhprg.bin"
+ },
+ "000c30e100400000": {
+  "count": 1,
+  "pkhash": [
+   "8eac5d78102fad7d"
+  ],
+  "example": "000c30e100400000_8eac5d78102fad7d_fhprg.bin"
+ },
+ "000c30e100514d6d": {
+  "count": 1,
+  "pkhash": [
+   "7c15a98db4e70963"
+  ],
+  "example": "000c30e100514d6d_7c15a98db4e70963_fhprg_op8_op8tmo_op8t_op8ttmo.bin"
+ },
+ "000c30e100720000": {
+  "count": 1,
+  "pkhash": [
+   "1bebe3863a6781db"
+  ],
+  "example": "000c30e100720000_1bebe3863a6781db_fhprg.bin"
+ },
+ "000c30e102e80000": {
+  "count": 1,
+  "pkhash": [
+   "140f82e9f7117235"
+  ],
+  "example": "000c30e102e80000_140f82e9f7117235_fhprg.bin"
+ },
+ "000cc0e100000000": {
+  "count": 1,
+  "pkhash": [
+   "7be49b72f9e43372"
+  ],
+  "example": "000cc0e100000000_7be49b72f9e43372_fhprg_bqx2_peek.bin"
+ },
+ "000cf0e100000000": {
+  "count": 4,
+  "pkhash": [
+   "d9357db88795b5a8"
+  ],
+  "example": "000CF0E100000000_d9357db88795b5a8_fhprg.bin"
+ },
+ "000db0e100010000": {
+  "count": 2,
+  "pkhash": [
+   "13d7a19aeb74fb1c",
+   "cd55540dcb175cc8"
+  ],
+  "example": "000db0e100010000_13d7a19aeb74fb1c_fhprg.bin"
+ },
+ "000db0e100720000": {
+  "count": 1,
+  "pkhash": [
+   "c924a35f39ce1cdd"
+  ],
+  "example": "000db0e100720000_c924a35f39ce1cdd_fhprg_edlauth.bin"
+ },
+ "000e60e100200000": {
+  "count": 1,
+  "pkhash": [
+   "94ec9a24b79bcc83"
+  ],
+  "example": "000e60e100200000_94ec9a24b79bcc83_fhprg.bin"
+ },
+ "000e60e100720000": {
+  "count": 1,
+  "pkhash": [
+   "1bebe3863a6781db"
+  ],
+  "example": "000e60e100720000_1bebe3863a6781db_fhprg_edlauth.bin"
+ },
+ "000e60e102e80000": {
+  "count": 1,
+  "pkhash": [
+   "0910896970477138"
+  ],
+  "example": "000e60e102e80000_0910896970477138_fhprg.bin"
+ },
+ "001060e100160000": {
+  "count": 2,
+  "pkhash": [
+   "bdd02c92b4edb4e4",
+   "d5f6c6ec4f4092dc"
+  ],
+  "example": "001060e100160000_bdd02c92b4edb4e4_fhprg.bin"
+ },
+ "001070e100000000": {
+  "count": 2,
+  "pkhash": [
+   "d40eee56f3194665"
+  ],
+  "example": "001070e100000000_d40eee56f3194665_prog_firehose_nand_mdm9x05.elf"
+ },
+ "0010a0e100720000": {
+  "count": 1,
+  "pkhash": [
+   "1bebe3863a6781db"
+  ],
+  "example": "0010a0e100720000_1bebe3863a6781db_fhprg.bin"
+ },
+ "0010a0e102e80000": {
+  "count": 2,
+  "pkhash": [
+   "974359c4290cac7f",
+   "99cbafe8b2bba0da"
+  ],
+  "example": "0010a0e102e80000_974359c4290cac7f_fhprg.bin"
+ },
+ "0011e0e100310000": {
+  "count": 1,
+  "pkhash": [
+   "1030cd12ce708f29"
+  ],
+  "example": "0011e0e100310000_1030cd12ce708f29_fhprg.bin"
+ },
+ "0011e0e100515141": {
+  "count": 1,
+  "pkhash": [
+   "e5d0b832cebbf1c6"
+  ],
+  "example": "0011e0e100515141_e5d0b832cebbf1c6_fhprg_opnord.bin"
+ },
+ "0011e0e102e80000": {
+  "count": 1,
+  "pkhash": [
+   "628be3f403d0c67a"
+  ],
+  "example": "0011e0e102e80000_628be3f403d0c67a_fhprg.bin"
+ },
+ "001350e100514d67": {
+  "count": 1,
+  "pkhash": [
+   "a26bc25799770106"
+  ],
+  "example": "001350e100514d67_a26bc25799770106_fhprg_op9.bin"
+ },
+ "001350e102e80000": {
+  "count": 1,
+  "pkhash": [
+   "61a5edda27fb2850"
+  ],
+  "example": "001350e102e80000_61a5edda27fb2850_fhprg.bin"
+ },
+ "001360e100720000": {
+  "count": 1,
+  "pkhash": [
+   "1bebe3863a6781db"
+  ],
+  "example": "001360e100720000_1bebe3863a6781db_fhprg_redmi9t.bin"
+ },
+ "001360e102e80000": {
+  "count": 1,
+  "pkhash": [
+   "5adc6039dcb297d4"
+  ],
+  "example": "001360e102e80000_5adc6039dcb297d4_fhprg.bin"
+ },
+ "0013f0e100515198": {
+  "count": 1,
+  "pkhash": [
+   "2354228eebcbc203"
+  ],
+  "example": "0013f0e100515198_2354228eebcbc203_fhprg_op_n10.bin"
+ },
+ "0013f0e102e80000": {
+  "count": 1,
+  "pkhash": [
+   "628be3f403d0c67a"
+  ],
+  "example": "0013f0e102e80000_628be3f403d0c67a_fhprg.bin"
+ },
+ "0014d0e100000000": {
+  "count": 2,
+  "pkhash": [
+   "1bebe3863a6781db",
+   "d40eee56f3194665"
+  ],
+  "example": "0014d0e100000000_d40eee56f3194665_FHPRG.bin"
+ },
+ "0014d0e100720000": {
+  "count": 1,
+  "pkhash": [
+   "1bebe3863a6781db"
+  ],
+  "example": "0014d0e100720000_1bebe3863a6781db_fhprg.bin"
+ },
+ "001590e100720000": {
+  "count": 1,
+  "pkhash": [
+   "1bebe3863a6781db"
+  ],
+  "example": "001590e100720000_1bebe3863a6781db_fhprg_edlauth.bin"
+ },
+ "0016f0e100000000": {
+  "count": 2,
+  "pkhash": [
+   "d9357db88795b5a8"
+  ],
+  "example": "0016f0e100000000_d9357db88795b5a8_fhprg.bin"
+ },
+ "0016f0e100430000": {
+  "count": 1,
+  "pkhash": [
+   "4352b3bfeac440ca"
+  ],
+  "example": "0016f0e100430000_4352b3bfeac440ca_fhprg.bin"
+ },
+ "0016f0e102e80000": {
+  "count": 1,
+  "pkhash": [
+   "a51a1c2e4a5ec0f8"
+  ],
+  "example": "0016f0e102e80000_a51a1c2e4a5ec0f8_fhprg.bin"
+ },
+ "001860e100000000": {
+  "count": 1,
+  "pkhash": [
+   "d9357db88795b5a8"
+  ],
+  "example": "001860e100000000_d9357db88795b5a8_Qcm2290_ddr_fhprg.elf"
+ },
+ "001870e102e80000": {
+  "count": 1,
+  "pkhash": [
+   "467f3020c4cc788d"
+  ],
+  "example": "001870e102e80000_467f3020c4cc788d_fhprg.bin"
+ },
+ "001920e100200000": {
+  "count": 1,
+  "pkhash": [
+   "4a14c27b518909e1"
+  ],
+  "example": "001920E100200000_4A14C27B518909E1_fhprg.elf"
+ },
+ "001920e101cf0000": {
+  "count": 1,
+  "pkhash": [
+   "fa2836525c2aad8a"
+  ],
+  "example": "001920e101cf0000_fa2836525c2aad8a_fhprg.bin"
+ },
+ "001920e102e80000": {
+  "count": 1,
+  "pkhash": [
+   "ab8c46a42f23e5c0"
+  ],
+  "example": "001920e102e80000_ab8c46a42f23e5c0_fhprg.bin"
+ },
+ "001990e100040000": {
+  "count": 1,
+  "pkhash": [
+   "d9357db88795b5a8"
+  ],
+  "example": "001990e100040000_d9357db88795b5a8_fhprg_sdx62_lemur_rm520n_gl.bin"
+ },
+ "001a90e100000000": {
+  "count": 1,
+  "pkhash": [
+   "d9357db88795b5a8"
+  ],
+  "example": "001A90E100000000_d9357db88795b5a8_fhprg.bin"
+ },
+ "001b80e100000000": {
+  "count": 1,
+  "pkhash": [
+   "503b13f78c1e5374"
+  ],
+  "example": "001b80e100000000_503b13f78c1e5374_fhprg.bin"
+ },
+ "001b80e102e80000": {
+  "count": 1,
+  "pkhash": [
+   "8b2d1c830d9d8576"
+  ],
+  "example": "001b80e102e80000_8b2d1c830d9d8576_fhprg_moto_g52.bin"
+ },
+ "006b00e100000000": {
+  "count": 1,
+  "pkhash": [
+   "0eb76ac5db7868bb"
+  ],
+  "example": "006b00e100000000_0eb76ac5db7868bb_fhprg.bin"
+ },
+ "006b10e100310000": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "006b10e100310000_cc3153a80293939b_fhprg.bin"
+ },
+ "006b40e100000000": {
+  "count": 1,
+  "pkhash": [
+   "0eb76ac5db7868bb"
+  ],
+  "example": "006b40e100000000_0eb76ac5db7868bb_fhprg.bin"
+ },
+ "006b50e100310000": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "006b50e100310000_cc3153a80293939b_fhprg.bin"
+ },
+ "007050e100000000": {
+  "count": 10,
+  "pkhash": [
+   "278448179ac756a1",
+   "3022817d373fd7f9",
+   "394a2e47cf830150",
+   "4614048173062ae4",
+   "4e3eefa63a67eb7a",
+   "50838757eab7c632",
+   "8ecf3eaa03f772e2",
+   "99c8c13e374c34d8",
+   "d36c6073c9c2cb1c"
+  ],
+  "example": "007050e100000000_4614048173062ae4_fhprg_peek.bin"
+ },
+ "007050e100010001": {
+  "count": 1,
+  "pkhash": [
+   "0b010bcb83a7b520"
+  ],
+  "example": "007050e100010001_0b010bcb83a7b520_fhprg_peek.bin"
+ },
+ "007050e100040000": {
+  "count": 8,
+  "pkhash": [
+   "201d20512f1839d9",
+   "38cf1c8bc0416b47",
+   "44dedb80c4ecbb07",
+   "693e38e5ef816bd8",
+   "ae2fc66c75ad0fab",
+   "eadae385d54ec66b",
+   "f02215c75cf9f072",
+   "fb428087df560b47"
+  ],
+  "example": "007050e100040000_201d20512f1839d9_fhprg_peek.bin"
+ },
+ "007050e100170003": {
+  "count": 2,
+  "pkhash": [
+   "612517313979e703"
+  ],
+  "example": "007050e100170003_612517313979e703_fhprg_peek.bin"
+ },
+ "007050e100280000": {
+  "count": 1,
+  "pkhash": [
+   "59b38969c8b392f1"
+  ],
+  "example": "007050e100280000_59b38969c8b392f1_fhprg.bin"
+ },
+ "007050e10029001e": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "007050e10029001e_cc3153a80293939b_fhprg_peek.bin"
+ },
+ "007050e100420001": {
+  "count": 1,
+  "pkhash": [
+   "ec287e5aa0bf4e3e"
+  ],
+  "example": "007050e100420001_ec287e5aa0bf4e3e_fhprg_peek.bin"
+ },
+ "007050e100420011": {
+  "count": 2,
+  "pkhash": [
+   "625801c51eee90d7"
+  ],
+  "example": "007050e100420011_625801c51eee90d7_fhprg_peek.bin"
+ },
+ "007050e100420015": {
+  "count": 1,
+  "pkhash": [
+   "56b7ce50c89798f1"
+  ],
+  "example": "007050e100420015_56b7ce50c89798f1_fhprg_peek.bin"
+ },
+ "007050e100420018": {
+  "count": 1,
+  "pkhash": [
+   "faf5c7a62884b4db"
+  ],
+  "example": "007050e100420018_faf5c7a62884b4db_fhprg_peek.bin"
+ },
+ "007050e100480000": {
+  "count": 1,
+  "pkhash": [
+   "0dc319ba152db35e"
+  ],
+  "example": "007050e100480000_0dc319ba152db35e_fhprg_peek.bin"
+ },
+ "007050e111112222": {
+  "count": 1,
+  "pkhash": [
+   "f069a87f6d4364ef"
+  ],
+  "example": "007050e111112222_f069a87f6d4364ef_fhprg_peek.bin"
+ },
+ "007060e100000000": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a802939b90"
+  ],
+  "example": "007060e100000000_cc3153a802939b90_fhprg_peek.bin"
+ },
+ "007150e100310000": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "007150e100310000_cc3153a80293939b_fhprg.bin"
+ },
+ "007190e100040000": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "007190e100040000_cc3153a80293939b_fhprg.bin"
+ },
+ "007190e100310000": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "007190e100310000_cc3153a80293939b_fhprg.bin"
+ },
+ "007200e100420006": {
+  "count": 1,
+  "pkhash": [
+   "625801c51eee90d7"
+  ],
+  "example": "007200e100420006_625801c51eee90d7_fhprg.bin"
+ },
+ "007200e100420007": {
+  "count": 1,
+  "pkhash": [
+   "625801c51eee90d7"
+  ],
+  "example": "007200e100420007_625801c51eee90d7_fhprg.bin"
+ },
+ "007210e100040002": {
+  "count": 1,
+  "pkhash": [
+   "e341f7d95d583a28"
+  ],
+  "example": "007210e100040002_e341f7d95d583a28_fhprg.bin"
+ },
+ "007210e100310000": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "007210e100310000_cc3153a80293939b_fhprg.bin"
+ },
+ "007220e100000000": {
+  "count": 1,
+  "pkhash": [
+   "0eb76ac5db7868bb"
+  ],
+  "example": "007220e100000000_0eb76ac5db7868bb_fhprg.bin"
+ },
+ "007220e100420006": {
+  "count": 1,
+  "pkhash": [
+   "625801c51eee90d7"
+  ],
+  "example": "007220e100420006_625801c51eee90d7_fhprg.bin"
+ },
+ "007220e100420007": {
+  "count": 1,
+  "pkhash": [
+   "625801c51eee90d7"
+  ],
+  "example": "007220e100420007_625801c51eee90d7_fhprg.bin"
+ },
+ "0072c0e100420004": {
+  "count": 1,
+  "pkhash": [
+   "625801c51eee90d7"
+  ],
+  "example": "0072c0e100420004_625801c51eee90d7_fhprg.bin"
+ },
+ "0072c0e100420007": {
+  "count": 1,
+  "pkhash": [
+   "625801c51eee90d7"
+  ],
+  "example": "0072c0e100420007_625801c51eee90d7_fhprg.bin"
+ },
+ "007530e100010001": {
+  "count": 1,
+  "pkhash": [
+   "25b44831ab8f8396"
+  ],
+  "example": "007530e100010001_25b44831ab8f8396_fhprg.bin"
+ },
+ "007530e100150001": {
+  "count": 1,
+  "pkhash": [
+   "fb840837a3672c50"
+  ],
+  "example": "007530e100150001_fb840837a3672c50_fhprg.bin"
+ },
+ "007940e100000000": {
+  "count": 1,
+  "pkhash": [
+   "0eb76ac5db7868bb"
+  ],
+  "example": "007940e100000000_0eb76ac5db7868bb_fhprg.bin"
+ },
+ "007980e100000000": {
+  "count": 1,
+  "pkhash": [
+   "0eb76ac5db7868bb"
+  ],
+  "example": "007980e100000000_0eb76ac5db7868bb_fhprg.bin"
+ },
+ "007b00e100000000": {
+  "count": 2,
+  "pkhash": [
+   "0eb76ac5db7868bb",
+   "be9070a346e77e14"
+  ],
+  "example": "007b00e100000000_0eb76ac5db7868bb_fhprg.bin"
+ },
+ "007b00e100310000": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "007b00e100310000_cc3153a80293939b_fhprg.bin"
+ },
+ "007b00e100311000": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "007b00e100311000_cc3153a80293939b_fhprg.bin"
+ },
+ "007b30e100000000": {
+  "count": 1,
+  "pkhash": [
+   "9ad772705cab4511"
+  ],
+  "example": "007b30e100000000_9ad772705cab4511_fhprg.bin"
+ },
+ "007b40e100000000": {
+  "count": 3,
+  "pkhash": [
+   "cab02552dc28f562",
+   "cc3153a80293939b",
+   "cc3153a8293939b9"
+  ],
+  "example": "007b40e100000000_cab02552dc28f562_fhprg_peek.bin"
+ },
+ "007b40e100040000": {
+  "count": 1,
+  "pkhash": [
+   "8f522586c4464589"
+  ],
+  "example": "007b40e100040000_8f522586c4464589_fhprg.bin"
+ },
+ "007b40e100310000": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "007b40e100310000_cc3153a80293939b_fhprg.bin"
+ },
+ "007b40e100310262": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "007b40e100310262_cc3153a80293939b_fhprg.bin"
+ },
+ "007b80e100040000": {
+  "count": 2,
+  "pkhash": [
+   "8f522586c4464589",
+   "f7b0ceb6514cd64c"
+  ],
+  "example": "007b80e100040000_8f522586c4464589_fhprg.bin"
+ },
+ "007bc0e100000000": {
+  "count": 2,
+  "pkhash": [
+   "0eb76ac5db7868bb",
+   "cc3153a80293939b"
+  ],
+  "example": "007bc0e100000000_0eb76ac5db7868bb_fhprg.bin"
+ },
+ "007d00e100000000": {
+  "count": 1,
+  "pkhash": [
+   "0eb76ac5db7868bb"
+  ],
+  "example": "007d00e100000000_0eb76ac5db7868bb_fhprg.bin"
+ },
+ "007d10e100000000": {
+  "count": 1,
+  "pkhash": [
+   "0eb76ac5db7868bb"
+  ],
+  "example": "007d10e100000000_0eb76ac5db7868bb_fhprg.bin"
+ },
+ "007e10e103480000": {
+  "count": 1,
+  "pkhash": [
+   "39c4ee3eb5beeb87"
+  ],
+  "example": "007e10e103480000_39c4ee3eb5beeb87_fhprg.bin"
+ },
+ "008000e100000000": {
+  "count": 1,
+  "pkhash": [
+   "0eb76ac5db7868bb"
+  ],
+  "example": "008000e100000000_0eb76ac5db7868bb_fhprg.bin"
+ },
+ "008000e100c80000": {
+  "count": 1,
+  "pkhash": [
+   "2de2b886d77f395c"
+  ],
+  "example": "008000e100c80000_2de2b886d77f395c_fhprg.bin"
+ },
+ "008010e100c80000": {
+  "count": 1,
+  "pkhash": [
+   "2de2b886d77f395c"
+  ],
+  "example": "008010e100c80000_2de2b886d77f395c_fhprg.bin"
+ },
+ "008050e100000000": {
+  "count": 2,
+  "pkhash": [
+   "0eb76ac5db7868bb",
+   "cc3153a80293939b"
+  ],
+  "example": "008050e100000000_cc3153a80293939b_fhprg.bin"
+ },
+ "008050e100040000": {
+  "count": 1,
+  "pkhash": [
+   "6923f496fbd6fb14"
+  ],
+  "example": "008050e100040000_6923f496fbd6fb14_fhprg_peek.bin"
+ },
+ "008050e100040002": {
+  "count": 1,
+  "pkhash": [
+   "6923f496fbd6fb14"
+  ],
+  "example": "008050e100040002_6923f496fbd6fb14_fhprg.bin"
+ },
+ "008050e100040008": {
+  "count": 1,
+  "pkhash": [
+   "6923f496fbd6fb14"
+  ],
+  "example": "008050e100040008_6923f496fbd6fb14_fhprg.bin"
+ },
+ "008050e100310000": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "008050e100310000_cc3153a80293939b_fhprg.bin"
+ },
+ "008050e1003102a2": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "008050e1003102a2_cc3153a80293939b_fhprg.bin"
+ },
+ "008050e10042000b": {
+  "count": 1,
+  "pkhash": [
+   "625801c51eee90d7"
+  ],
+  "example": "008050e10042000b_625801c51eee90d7_fhprg.bin"
+ },
+ "008050e10042000f": {
+  "count": 1,
+  "pkhash": [
+   "625801c51eee90d7"
+  ],
+  "example": "008050e10042000f_625801c51eee90d7_fhprg_peek.bin"
+ },
+ "008050e100420010": {
+  "count": 1,
+  "pkhash": [
+   "625801c51eee90d7"
+  ],
+  "example": "008050e100420010_625801c51eee90d7_fhprg_peek.bin"
+ },
+ "008050e100c80000": {
+  "count": 1,
+  "pkhash": [
+   "2de2b886d77f395c"
+  ],
+  "example": "008050e100c80000_2de2b886d77f395c_fhprg.bin"
+ },
+ "008110e100000000": {
+  "count": 3,
+  "pkhash": [
+   "0eb76ac5db7868bb",
+   "61f8c74015c31481",
+   "e60980193304349d"
+  ],
+  "example": "008110e100000000_0eb76ac5db7868bb_fhprg_peek.bin"
+ },
+ "008110e100040004": {
+  "count": 1,
+  "pkhash": [
+   "f7b0ceb6514cd64c"
+  ],
+  "example": "008110e100040004_f7b0ceb6514cd64c_fhprg.bin"
+ },
+ "008140e100000000": {
+  "count": 1,
+  "pkhash": [
+   "0eb76ac5db7868bb"
+  ],
+  "example": "008140e100000000_0eb76ac5db7868bb_fhprg.bin"
+ },
+ "008140e100000001": {
+  "count": 1,
+  "pkhash": [
+   "5b49d99a5282e984"
+  ],
+  "example": "008140e100000001_5b49d99a5282e984_fhprg_peek.bin"
+ },
+ "008140e100010001": {
+  "count": 1,
+  "pkhash": [
+   "5f62a3f033bf4534"
+  ],
+  "example": "008140e100010001_5f62a3f033bf4534_fhprg_peek.bin"
+ },
+ "008920e100000000": {
+  "count": 1,
+  "pkhash": [
+   "0eb76ac5db7868bb"
+  ],
+  "example": "008920e100000000_0eb76ac5db7868bb_fhprg.bin"
+ },
+ "008a20e100000000": {
+  "count": 1,
+  "pkhash": [
+   "0eb76ac5db7868bb"
+  ],
+  "example": "008a20e100000000_0eb76ac5db7868bb_fhprg.bin"
+ },
+ "008f10e100290008": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "008f10e100290008_cc3153a80293939b_fhprg.bin"
+ },
+ "009010e100310000": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "009010e100310000_cc3153a80293939b_fhprg.bin"
+ },
+ "009010e102280000": {
+  "count": 1,
+  "pkhash": [
+   "f541e6985d979cdd"
+  ],
+  "example": "009010e102280000_f541e6985d979cdd_fhprg.bin"
+ },
+ "0090b0e100000000": {
+  "count": 7,
+  "pkhash": [
+   "21c7e25a60effa6e",
+   "33a5b123f8ee0a74",
+   "4b3fe2dc85eba518",
+   "57158eaf1814d78f",
+   "60ba997fef6da9f0",
+   "99c8c13e374c34d8"
+  ],
+  "example": "0090b0e100000000_4b3fe2dc85eba518_fhprg_peek.bin"
+ },
+ "0090b0e100010001": {
+  "count": 1,
+  "pkhash": [
+   "0fd67ad01b2edfa7"
+  ],
+  "example": "0090b0e100010001_0fd67ad01b2edfa7_fhprg_peek.bin"
+ },
+ "0090b0e100040000": {
+  "count": 3,
+  "pkhash": [
+   "02c54b620d695ce2",
+   "9764995d53559360",
+   "eadae385d54ec66b"
+  ],
+  "example": "0090b0e100040000_02c54b620d695ce2_fhprg_peek.bin"
+ },
+ "0090b0e10029001f": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "0090b0e10029001f_cc3153a80293939b_fhprg_peek.bin"
+ },
+ "0090b0e100420011": {
+  "count": 2,
+  "pkhash": [
+   "625801c51eee90d7"
+  ],
+  "example": "0090b0e100420011_625801c51eee90d7_fhprg_peek.bin"
+ },
+ "0090b0e100480000": {
+  "count": 1,
+  "pkhash": [
+   "0dc319ba152db35e"
+  ],
+  "example": "0090b0e100480000_0dc319ba152db35e_fhprg_peek.bin"
+ },
+ "0090b0e111112222": {
+  "count": 1,
+  "pkhash": [
+   "f069a87f6d4364ef"
+  ],
+  "example": "0090b0e111112222_f069a87f6d4364ef_fhprg_peek.bin"
+ },
+ "0090b0e119780000": {
+  "count": 1,
+  "pkhash": [
+   "8407f85b50a915de"
+  ],
+  "example": "0090b0e119780000_8407f85b50a915de_fhprg_peek.bin"
+ },
+ "009150e100000000": {
+  "count": 1,
+  "pkhash": [
+   "8ecf3eaa03f772e2"
+  ],
+  "example": "009150e100000000_8ecf3eaa03f772e2_fhprg.bin"
+ },
+ "009180e100290041": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "009180e100290041_cc3153a80293939b_fhprg_peek.bin"
+ },
+ "009180e100420012": {
+  "count": 1,
+  "pkhash": [
+   "625801c51eee90d7"
+  ],
+  "example": "009180e100420012_625801c51eee90d7_fhprg_peek.bin"
+ },
+ "0091b0e100000000": {
+  "count": 2,
+  "pkhash": [
+   "b4d82bcacd882b72"
+  ],
+  "example": "0091b0e100000000_b4d82bcacd882b72_fhprg_peek.bin"
+ },
+ "0091b0e100010001": {
+  "count": 1,
+  "pkhash": [
+   "0fd67ad01b2edfa7"
+  ],
+  "example": "0091b0e100010001_0fd67ad01b2edfa7_fhprg_peek.bin"
+ },
+ "0091b0e100040000": {
+  "count": 1,
+  "pkhash": [
+   "eadae385d54ec66b"
+  ],
+  "example": "0091b0e100040000_eadae385d54ec66b_fhprg_peek.bin"
+ },
+ "0091b0e111112222": {
+  "count": 1,
+  "pkhash": [
+   "f069a87f6d4364ef"
+  ],
+  "example": "0091b0e111112222_f069a87f6d4364ef_fhprg_peek.bin"
+ },
+ "009400e100000000": {
+  "count": 3,
+  "pkhash": [
+   "57158eaf1814d78f",
+   "b0d6c9fc8d2cf585",
+   "dbbd98bdc71d24ce"
+  ],
+  "example": "009400e100000000_b0d6c9fc8d2cf585_fhprg_peek.bin"
+ },
+ "009400e100040000": {
+  "count": 2,
+  "pkhash": [
+   "4c5806ac3f959565",
+   "cf275499e5cadb17"
+  ],
+  "example": "009400e100040000_4c5806ac3f959565_fhprg_peek.bin"
+ },
+ "009400e100150020": {
+  "count": 2,
+  "pkhash": [
+   "6bc369511da9cadb"
+  ],
+  "example": "009400e100150020_6bc369511da9cadb_fhprg_angler6p_peek.bin"
+ },
+ "009400e100310000": {
+  "count": 1,
+  "pkhash": [
+   "b5baca995aec012d"
+  ],
+  "example": "009400e100310000_b5baca995aec012d_fhprg.bin"
+ },
+ "009400e100450000": {
+  "count": 1,
+  "pkhash": [
+   "c79d18e3664aa497"
+  ],
+  "example": "009400e100450000_c79d18e3664aa497_fhprg.bin"
+ },
+ "009470e100000000": {
+  "count": 8,
+  "pkhash": [
+   "1e36d5637772a25e",
+   "355d47f912fea0af",
+   "60ba997fef6da9f0",
+   "b155b8bf19297f47",
+   "cab02552dc28f562",
+   "da758fd52632ba66",
+   "ea490ebb7ab54005"
+  ],
+  "example": "009470e100000000_1e36d5637772a25e_fhprg.bin"
+ },
+ "009470e100000021": {
+  "count": 1,
+  "pkhash": [
+   "c3251d67b89a7c3a"
+  ],
+  "example": "009470e100000021_c3251d67b89a7c3a_fhprg_peek.bin"
+ },
+ "009470e100040000": {
+  "count": 2,
+  "pkhash": [
+   "6730b8e1d5fa7f85",
+   "d1b89b1385b0db46"
+  ],
+  "example": "009470e100040000_6730b8e1d5fa7f85_fhprg_peek.bin"
+ },
+ "009470e100200000": {
+  "count": 2,
+  "pkhash": [
+   "144cf47f1614ca83",
+   "f58523b351109241"
+  ],
+  "example": "009470e100200000_144cf47f1614ca83_fhprg_peek.bin"
+ },
+ "009470e100310000": {
+  "count": 1,
+  "pkhash": [
+   "2cf7619a278d2607"
+  ],
+  "example": "009470e100310000_2cf7619a278d2607_fhprg_peek.bin"
+ },
+ "009470e100420040": {
+  "count": 1,
+  "pkhash": [
+   "81a18d4dbc0d381d"
+  ],
+  "example": "009470e100420040_81a18d4dbc0d381d_fhprg_peek.bin"
+ },
+ "009470e101680000": {
+  "count": 1,
+  "pkhash": [
+   "81266d711d66d9fb"
+  ],
+  "example": "009470e101680000_81266d711d66d9fb_fhprg_peek.bin"
+ },
+ "009470e110438996": {
+  "count": 1,
+  "pkhash": [
+   "18000eb7c3a236d5"
+  ],
+  "example": "009470e110438996_18000eb7c3a236d5_fhprg_peek.bin"
+ },
+ "009470e12a703db9": {
+  "count": 2,
+  "pkhash": [
+   "c0c66e278fe81226"
+  ],
+  "example": "009470e12a703db9_c0c66e278fe81226_fhprg_peek_op3.bin"
+ },
+ "009510e100310000": {
+  "count": 2,
+  "pkhash": [
+   "098b12634b3b8b17",
+   "b46cf3608f035cd3"
+  ],
+  "example": "009510e100310000_098b12634b3b8b17_fhprg.bin"
+ },
+ "009600e100000000": {
+  "count": 13,
+  "pkhash": [
+   "3767512bcb320b2b",
+   "56bcc7d452a30271",
+   "769e63e6ec3a73e8",
+   "8ecf3eaa03f772e2",
+   "a0fc9aed8840640e",
+   "b75ac87c5171462b",
+   "bb6e112bb580004a",
+   "cc3153a80293939b",
+   "df989e3c2be41617",
+   "ee38280ad6d904d5",
+   "f5f4192a33b28309",
+   "f91d1c235e02f59b"
+  ],
+  "example": "009600e100000000_a0fc9aed8840640e_fhprg_peek.bin"
+ },
+ "009600e100000001": {
+  "count": 1,
+  "pkhash": [
+   "16c98e7bb2d747f9"
+  ],
+  "example": "009600e100000001_16c98e7bb2d747f9_fhprg_peek.bin"
+ },
+ "009600e100007705": {
+  "count": 2,
+  "pkhash": [
+   "adcb7c0b68663755"
+  ],
+  "example": "009600e100007705_adcb7c0b68663755_fhprg_peek.bin"
+ },
+ "009600e100040000": {
+  "count": 5,
+  "pkhash": [
+   "693e38e5ef816bd8",
+   "86c4f630cbc412fd",
+   "9764995d53559360",
+   "eadae385d54ec66b",
+   "f4734e4701d60bc8"
+  ],
+  "example": "009600e100040000_693e38e5ef816bd8_fhprg_peek.bin"
+ },
+ "009600e10029001b": {
+  "count": 1,
+  "pkhash": [
+   "cc3153a80293939b"
+  ],
+  "example": "009600e10029001b_cc3153a80293939b_fhprg_peek.bin"
+ },
+ "009600e100300200": {
+  "count": 2,
+  "pkhash": [
+   "738126cc40b1c42e"
+  ],
+  "example": "009600e100300200_738126cc40b1c42e_fhprg_peek.bin"
+ },
+ "009600e100420011": {
+  "count": 1,
+  "pkhash": [
+   "625801c51eee90d7"
+  ],
+  "example": "009600e100420011_625801c51eee90d7_fhprg_peek.bin"
+ },
+ "009600e100420019": {
+  "count": 2,
+  "pkhash": [
+   "598fb494403b71c3",
+   "771c3fc9b27825fe"
+  ],
+  "example": "009600e100420019_598fb494403b71c3_fhprg_peek.bin"
+ },
+ "009600e10042001b": {
+  "count": 1,
+  "pkhash": [
+   "20363965d4236ca9"
+  ],
+  "example": "009600e10042001b_20363965d4236ca9_fhprg.bin"
+ },
+ "009600e10042001d": {
+  "count": 2,
+  "pkhash": [
+   "ba4a39e542e99616",
+   "fc9b6be6cbbec404"
+  ],
+  "example": "009600e10042001d_ba4a39e542e99616_fhprg_peek.bin"
+ },
+ "009600e10042001f": {
+  "count": 1,
+  "pkhash": [
+   "61395708cdc083d8"
+  ],
+  "example": "009600e10042001f_61395708cdc083d8_fhprg.bin"
+ },
+ "009600e100420022": {
+  "count": 1,
+  "pkhash": [
+   "1426e274080695bb"
+  ],
+  "example": "009600e100420022_1426e274080695bb_fhprg.bin"
+ },
+ "009600e100420023": {
+  "count": 1,
+  "pkhash": [
+   "ab790fcd209788bf"
+  ],
+  "example": "009600e100420023_ab790fcd209788bf_fhprg.bin"
+ },
+ "009600e100420024": {
+  "count": 3,
+  "pkhash": [
+   "598fb494403b71c3",
+   "5b4e559e6e66d5ba",
+   "771c3fc9b27825fe"
+  ],
+  "example": "009600e100420024_598fb494403b71c3_fhprg.bin"
+ },
+ "009600e100420027": {
+  "count": 1,
+  "pkhash": [
+   "9f4a1e0ca202dc7a"
+  ],
+  "example": "009600e100420027_9f4a1e0ca202dc7a_fhprg.bin"
+ },
+ "009600e100420029": {
+  "count": 4,
+  "pkhash": [
+   "608e3cb197d5d61c",
+   "952bed90f6e9eac6",
+   "d132ae1757f594a3"
+  ],
+  "example": "009600e100420029_952bed90f6e9eac6_fhprg.bin"
+ },
+ "009600e100420031": {
+  "count": 1,
+  "pkhash": [
+   "7d9742baa86b1db6"
+  ],
+  "example": "009600e100420031_7d9742baa86b1db6_fhprg.bin"
+ },
+ "009600e100420032": {
+  "count": 1,
+  "pkhash": [
+   "df561473bca15451"
+  ],
+  "example": "009600e100420032_df561473bca15451_fhprg.bin"
+ },
+ "009600e100420035": {
+  "count": 1,
+  "pkhash": [
+   "57b585f76f907837"
+  ],
+  "example": "009600e100420035_57b585f76f907837_fhprg.bin"
+ },
+ "009600e100420037": {
+  "count": 2,
+  "pkhash": [
+   "7ae7b2e1144087f0",
+   "848c3b7984c01ead"
+  ],
+  "example": "009600e100420037_7ae7b2e1144087f0_fhprg.bin"
+ },
+ "009600e100420040": {
+  "count": 1,
+  "pkhash": [
+   "171b00a86062d2c5"
+  ],
+  "example": "009600e100420040_171b00a86062d2c5_fhprg.bin"
+ },
+ "009600e10042004a": {
+  "count": 1,
+  "pkhash": [
+   "62ab1adaae406926"
+  ],
+  "example": "009600e10042004a_62ab1adaae406926_fhprg_peek.bin"
+ },
+ "009600e10042004c": {
+  "count": 1,
+  "pkhash": [
+   "ba3f1e2e2460422b"
+  ],
+  "example": "009600e10042004c_ba3f1e2e2460422b_fhprg.bin"
+ },
+ "009600e10042004d": {
+  "count": 1,
+  "pkhash": [
+   "b451bd3b38d9edd1"
+  ],
+  "example": "009600e10042004d_b451bd3b38d9edd1_fhprg.bin"
+ },
+ "009600e100450000": {
+  "count": 1,
+  "pkhash": [
+   "fddd41b1ca4a7f9f"
+  ],
+  "example": "009600e100450000_fddd41b1ca4a7f9f_fhprg.bin"
+ },
+ "009600e100480000": {
+  "count": 1,
+  "pkhash": [
+   "0dc319ba152db35e"
+  ],
+  "example": "009600e100480000_0dc319ba152db35e_fhprg_peek.bin"
+ },
+ "009680e100000000": {
+  "count": 1,
+  "pkhash": [
+   "56bcc7d452a30271"
+  ],
+  "example": "009680e100000000_56bcc7d452a30271_fhprg_peek.bin"
+ },
+ "009690e100000000": {
+  "count": 2,
+  "pkhash": [
+   "57158eaf1814d78f",
+   "99c8c13e374c34d8"
+  ],
+  "example": "009690e100000000_99c8c13e374c34d8_fhprg_peek.bin"
+ },
+ "009690e100310000": {
+  "count": 1,
+  "pkhash": [
+   "b5baca995aec012d"
+  ],
+  "example": "009690e100310000_b5baca995aec012d_fhprg_peek.bin"
+ },
+ "009690e100450000": {
+  "count": 1,
+  "pkhash": [
+   "c79d18e3664aa497"
+  ],
+  "example": "009690e100450000_c79d18e3664aa497_fhprg.bin"
+ },
+ "009720e100000000": {
+  "count": 4,
+  "pkhash": [
+   "4fa60329e92f41aa",
+   "84e0fa565714285d",
+   "93f5fd0e3a74b5b5"
+  ],
+  "example": "009720e100000000_93f5fd0e3a74b5b5_fhprg_peek.bin"
+ },
+ "009720e100000004": {
+  "count": 1,
+  "pkhash": [
+   "b81b9aa98e43a9eb"
+  ],
+  "example": "009720e100000004_b81b9aa98e43a9eb_fhprg_peek.bin"
+ },
+ "009720e100010000": {
+  "count": 1,
+  "pkhash": [
+   "8ecf3eaa03f772e2"
+  ],
+  "example": "009720e100010000_8ecf3eaa03f772e2_fhprg_peek.bin"
+ },
+ "009720e100040000": {
+  "count": 7,
+  "pkhash": [
+   "06e90d11f17c6237",
+   "163f2b9daa2d8bed",
+   "4232191da8a45966",
+   "4673478f4dd4d43c",
+   "52d38440a9c26786",
+   "9764995d53559360",
+   "eadae385d54ec66b"
+  ],
+  "example": "009720e100040000_06e90d11f17c6237_fhprg_peek.bin"
+ },
+ "009720e100150058": {
+  "count": 2,
+  "pkhash": [
+   "6bc369511da9cadb"
+  ],
+  "example": "009720e100150058_6bc369511da9cadb_fhprg_g9_peek.bin"
+ },
+ "009720e100420022": {
+  "count": 1,
+  "pkhash": [
+   "5b4e559e6e66d5ba"
+  ],
+  "example": "009720e100420022_5b4e559e6e66d5ba_fhprg_peek.bin"
+ },
+ "009720e100420030": {
+  "count": 1,
+  "pkhash": [
+   "598fb494403b71c3"
+  ],
+  "example": "009720e100420030_598fb494403b71c3_fhprg_peek.bin"
+ },
+ "009720e103280000": {
+  "count": 1,
+  "pkhash": [
+   "31f5976a220193f2"
+  ],
+  "example": "009720e103280000_31f5976a220193f2_fhprg_peek.bin"
+ },
+ "009900e100000000": {
+  "count": 7,
+  "pkhash": [
+   "1a6ba5b80b9e7811",
+   "3be970a8579cac80",
+   "57158eaf1814d78f",
+   "60ba997fef6da9f0",
+   "99c8c13e374c34d8",
+   "cc3153a80293939b",
+   "cc3153a8293939b9"
+  ],
+  "example": "009900e100000000_1a6ba5b80b9e7811_fhprg_peek.bin"
+ },
+ "009900e100000001": {
+  "count": 4,
+  "pkhash": [
+   "7c24b3bec0b60439",
+   "7d8bd4a98b53f2f4"
+  ],
+  "example": "009900e100000001_7c24b3bec0b60439_fhprg_peek.bin"
+ },
+ "009900e100001607": {
+  "count": 1,
+  "pkhash": [
+   "be25350d434fdf0a"
+  ],
+  "example": "009900e100001607_be25350d434fdf0a_fhprg_peek.bin"
+ },
+ "009900e100040000": {
+  "count": 1,
+  "pkhash": [
+   "fdfc20db73081ea0"
+  ],
+  "example": "009900e100040000_fdfc20db73081ea0_fhprg_peek.bin"
+ },
+ "009900e100170004": {
+  "count": 1,
+  "pkhash": [
+   "6db709fa451d68ae"
+  ],
+  "example": "009900e100170004_6db709fa451d68ae_fhprg_peek.bin"
+ },
+ "009900e100420030": {
+  "count": 2,
+  "pkhash": [
+   "28dcf6543d791d8e",
+   "f0a931400c447102"
+  ],
+  "example": "009900e100420030_28dcf6543d791d8e_fhprg_peek.bin"
+ },
+ "009b00e100000000": {
+  "count": 1,
+  "pkhash": [
+   "57158eaf1814d78f"
+  ],
+  "example": "009b00e100000000_57158eaf1814d78f_fhprg_peek.bin"
+ },
+ "3002000000010000": {
+  "count": 7,
+  "pkhash": [
+   "2cf7619a278d2607",
+   "55dbeb4e90521155",
+   "57ee29c2f04c283b",
+   "7fe240ddea200f42",
+   "e1ee7e62029e7837",
+   "f8ab20526358c4fa",
+   "feba74e5d4d6eea5"
+  ],
+  "example": "3002000000010000_2cf7619a278d2607_fhprg_peek.bin"
+ },
+ "3006000000010000": {
+  "count": 15,
+  "pkhash": [
+   "0374637d23c4e2ee",
+   "07046415532823b0",
+   "158d0f5f0552472f",
+   "54736aebeaaf4167",
+   "7cd366ef83a08283",
+   "7e425bcb25364725",
+   "7fe240ddea200f42",
+   "82446e2f29ccb297",
+   "9e7f8ef2d5f16d8c",
+   "b14a27de186e77c9",
+   "b73514537ffc38a0",
+   "cd47cd2fd76e812d",
+   "e5e07a6beb0800fa",
+   "f188b3bc5198fb41",
+   "f8ab20526358c4fa"
+  ],
+  "example": "3006000000010000_7cd366ef83a08283_fhprg.bin"
+ },
+ "308910e100000000": {
+  "count": 1,
+  "pkhash": [
+   "0eb76ac5db7868bb"
+  ],
+  "example": "308910e100000000_0eb76ac5db7868bb_fhprg.bin"
+ },
+ "308a20e100000000": {
+  "count": 1,
+  "pkhash": [
+   "0eb76ac5db7868bb"
+  ],
+  "example": "308a20e100000000_0eb76ac5db7868bb_fhprg.bin"
+ },
+ "6000000000010000": {
+  "count": 9,
+  "pkhash": [
+   "06f1c3738c28eec0",
+   "0b83c6390385506b",
+   "1030cd12ce708f29",
+   "1e5d0b2a695a7275",
+   "289c7c57d81c8efa",
+   "2c0a52ffbd8db687",
+   "441e29fd115cd937",
+   "7e425bcb25364725",
+   "f8ab20526358c4fa"
+  ],
+  "example": "6000000000010000_1030cd12ce708f29_fhprg.bin"
+ },
+ "6004000000010000": {
+  "count": 3,
+  "pkhash": [
+   "2c0a52ffbd8db687",
+   "c924a35f39ce1cdd",
+   "f8ab20526358c4fa"
+  ],
+  "example": "6004000000010000_c924a35f39ce1cdd_fhprg.bin"
+ }
+}

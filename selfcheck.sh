@@ -1,0 +1,23 @@
+#!/system/bin/sh
+# PlayKit 隐藏性自检：逐项打印 PASS/FAIL
+echo "=== root 痕迹自检 ==="
+chk(){ if [ "$2" = "$3" ]; then echo "PASS  $1"; else echo "FAIL  $1 -> $2"; fi }
+chk "su 二进制"      "$(ls /system/bin/su /system/xbin/su /sbin/su 2>/dev/null | wc -l)" "0"
+chk "magisk 目录"    "$(ls -d /data/adb/magisk 2>/dev/null | wc -l)" "0"
+chk "modules 目录"   "$(ls -d /data/adb/modules 2>/dev/null | wc -l)" "0"
+chk "ksu 目录"       "$(ls -d /data/adb/ksu 2>/dev/null | wc -l)" "0"
+chk "debuggable"     "$(getprop ro.debuggable)" "0"
+chk "build.tags"     "$(getprop ro.build.tags)" "release-keys"
+chk "build.type"     "$(getprop ro.build.type)" "user"
+chk "magisk 属性"    "$(getprop | grep -ci magisk)" "0"
+chk "挂载痕迹"       "$(cat /proc/self/mountinfo 2>/dev/null | grep -ci magisk)" "0"
+chk "frida 进程"     "$(ps -A 2>/dev/null | grep -ci frida)" "0"
+chk "xposed 类"      "$(ls /system/framework/XposedBridge.jar 2>/dev/null | wc -l)" "0"
+chk "SELinux"        "$(getenforce)" "Enforcing"
+chk "模块包名"       "$(pm list packages 2>/dev/null | grep -ciE 'magisk|kernelsu|apatch|shamiko')" "0"
+echo "=== 依赖面自检 ==="
+echo "adb:      $(command -v adb || echo 缺)"
+echo "fastboot: $(command -v fastboot || echo 缺)"
+echo "edl:      $(command -v edl || echo 缺)"
+echo "=== 说明 ==="
+echo "全部 PASS 才说明软件层干净；内核驱动型反作弊与 TEE 强完整性另算。"
