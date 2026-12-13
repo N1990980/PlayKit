@@ -37,7 +37,7 @@
 
 ### Windows（免安装）
 
-1. 从本仓库页面的 **Releases** 下载 `PlayKit_工具箱_Windows.zip`
+1. 从本仓库页面的 **Releases** 下载 `PlayKit_<版本>_Windows.zip`（当前 1.1.0）
 2. 解压到任意目录（路径可含空格与中文）
 3. 双击 `Start_PlayKit.bat`
 
