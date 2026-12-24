@@ -2,6 +2,13 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.1.1] - 2026-12-25
+
+### 修复
+
+- `playkit.py matrix` 崩溃：知识库有 53 组没有 `note` 字段、条目普遍没有 `need`/`cmd`，原代码硬取键触发 `KeyError`，改为防御式取值（`g.get("note", "")` 等），修复后 64 组 / 1258 条完整打印
+- 打包脚本 `scripts/build_release.py` 增加 edl 兼容修补：把 `seriallib.py` 的 `from types import ModuleType` 提到首次使用之前（上游 master 现成缺陷，导入即 `NameError`），并把被扁平化的 `edlclient/edl.py` 符号链接还原为真实副本
+
 ## [1.1.0] - 2026-12-13
 
 ### 新增
