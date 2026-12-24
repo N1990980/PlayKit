@@ -93,6 +93,48 @@ python3 playkit_tui.py --adb-scan             # 只读设备侦察（不写入�
 python3 playkit_tui.py --report                # 导出环境与设备 Markdown 报告
 ```
 
+### 免安装 exe 怎么用（PlayKit.exe）
+
+`PlayKit.exe` 本质是改名后的 `python.exe`，所以**参数不能带横线**：`PlayKit.exe --auto` 会被
+CPython 当成自己的未知选项，在程序启动前就拒掉。用下面的免横线形式，二者等价：
+`PlayKit.exe auto` ⇔ `python playkit_tui.py --auto`。
+
+```bat
+PlayKit.exe                     :: 双击或直接运行 = 进控制台菜单
+PlayKit.exe matrix              :: 打印全部条目
+PlayKit.exe stats               :: 组数 / 条目 / 字数
+PlayKit.exe groups              :: 列分组
+PlayKit.exe list                :: 条目总表
+PlayKit.exe item 1.1            :: 看某一条全文
+PlayKit.exe grep 9008           :: 只搜标题
+PlayKit.exe search 9008         :: 全文搜索
+PlayKit.exe hwid 8650           :: 查握手库
+PlayKit.exe device              :: 设备与工具链检测（输出 JSON，没设备也能跑）
+PlayKit.exe env                 :: 工具链就位检查
+PlayKit.exe backups             :: 本地备份清单
+PlayKit.exe report              :: 导出 Markdown 报告
+PlayKit.exe selfcheck           :: 生成隐藏自检脚本
+PlayKit.exe fw-check X.zip      :: 固件包哈希校验
+PlayKit.exe serve               :: 起本地网页界面
+```
+
+设备相关（同样是免横线）：
+
+```bat
+PlayKit.exe detect              :: 看型号 / 系统 / 当前槽
+PlayKit.exe slot-status         :: 只看当前槽
+PlayKit.exe scan                :: 只读侦察
+PlayKit.exe diag                :: 诊断为什么切不过去
+PlayKit.exe auto / auto-a / auto-b
+PlayKit.exe enter-edl
+PlayKit.exe to a                :: 或 PlayKit.exe to b via edl
+PlayKit.exe dry-run             :: 只检查不写入
+PlayKit.exe dump-gpt            :: 读 GPT
+PlayKit.exe backup-part misc    :: 单分区备份
+```
+
+完整清单见包内 `CLI_REF.txt`。退出码：0 成功、1 参数/运行错误、2 无设备或文件不存在、3 设备不在 9008、4 写保护、5 回读不符已回滚。
+
 切槽相关（`slot_tool.py`）：
 
 ```bash
