@@ -468,9 +468,10 @@ def main(argv=None):
     if a.cmd == "matrix":
         caps = load_caps()
         for g in caps["groups"]:
-            print("\n== %s（%d 项）== %s" % (g["name"], len(g["items"]), g["note"]))
+            print("\n== %s（%d 项）== %s" % (g["name"], len(g["items"]), g.get("note", "")))
             for it in g["items"]:
-                print("  [%s] %-16s %-10s %s" % (it["id"], it["name"], it["need"], it["cmd"]))
+                print("  [%s] %-16s %-10s %s" % (it.get("id", ""), it.get("name", ""),
+                                                 it.get("need", "见正文"), it.get("cmd", "见正文")))
         return 0
     if a.cmd == "module":
         r = build_module(a.name, a.id, outdir=a.out or APP_DIR)

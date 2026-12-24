@@ -175,7 +175,44 @@ def prepare_edl(stage, cache):
     # 校验关键文件
     probe = ["edl.py", "qc_diag.py", "requirements.txt", "LICENSE"]
     present = {f: os.path.exists(os.path.join(edl_dir, f)) for f in probe}
-    return {"how": how, "present": present}
+    compat = _edl_compat(edl_dir)
+    return {"how": how, "present": present, "compat": compat}
+
+
+def _edl_compat(edl_dir):
+    """上游快照的两处坑：seriallib 变量注解先于 import，edlclient/edl.py 是符号链接被写成文本。
+
+    不改上游逻辑，只做最小可运行性修补，并把实际动过的地方记进返回值，便于写进发布说明。
+    """
+    fixed = []
+    sl = os.path.join(edl_dir, "edlclient", "Library", "Connection", "seriallib.py")
+    if os.path.exists(sl):
+        src = open(sl, encoding="utf-8").read()
+        if "from types import ModuleType" in src:
+            head = src.split("termios", 1)[0]
+            if "from types import ModuleType" not in head:
+                lines = src.split("\n")
+                keep, seen = [], False
+                for ln in lines:
+                    if ln.strip() == "from types import ModuleType":
+                        if seen:
+                            continue
+                        seen = True
+                    keep.append(ln)
+                for i, ln in enumerate(keep):
+                    if ln.startswith("import sys"):
+                        keep.insert(i + 1, "\nfrom types import ModuleType")
+                        break
+                open(sl, "w", encoding="utf-8").write("\n".join(keep))
+                fixed.append("seriallib：ModuleType 提前到首次使用之前")
+    link = os.path.join(edl_dir, "edlclient", "edl.py")
+    real = os.path.join(edl_dir, "edl.py")
+    if os.path.exists(real) and os.path.exists(link) and os.path.getsize(link) < 200:
+        body = open(link, encoding="utf-8", errors="replace").read().strip()
+        if body.startswith(".."):
+            shutil.copy2(real, link)
+            fixed.append("edlclient/edl.py：符号链接还原为真实副本")
+    return fixed
 
 
 def _extract_wheels(wheels_dir):
