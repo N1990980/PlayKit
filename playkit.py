@@ -69,16 +69,23 @@ def tool_env():
     return env
 
 
+_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+
 def run_cmd(cmd, timeout=30):
+    """跑外部命令。传列表，不走 shell —— 否则超时只杀掉 shell，真正的 adb/fastboot 会变成
+    孤儿进程继续挂在管道上，导致 subprocess 永远返回不了（fastboot 无设备时会一直打印
+    "< waiting for any device >"，就是这个坑）。"""
+    args = cmd if isinstance(cmd, (list, tuple)) else [cmd]
     try:
-        p = subprocess.run(cmd, shell=True, capture_output=True, text=True,
-                           timeout=timeout, env=tool_env())
-        return {"cmd": cmd, "rc": p.returncode,
+        p = subprocess.run(list(args), capture_output=True, text=True, timeout=timeout,
+                           env=tool_env(), creationflags=_NO_WINDOW if os.name == "nt" else 0)
+        return {"cmd": " ".join(args), "rc": p.returncode,
                 "out": (p.stdout or "").strip()[-4000:], "err": (p.stderr or "").strip()[-2000:]}
     except subprocess.TimeoutExpired:
-        return {"cmd": cmd, "rc": -1, "out": "", "err": "超时 %ds" % timeout}
+        return {"cmd": " ".join(args), "rc": -1, "out": "", "err": "超时 %ds" % timeout}
     except Exception as ex:
-        return {"cmd": cmd, "rc": -1, "out": "", "err": str(ex)}
+        return {"cmd": " ".join(args), "rc": -1, "out": "", "err": str(ex)}
 
 
 # ---------------- 设备与环境 ----------------
@@ -96,27 +103,36 @@ def detect():
         b = builtin.get(name, "")
         p = b if (b and os.path.exists(b)) else which(*cands)
         info["tools"][name] = p or ""
+    if not info["tools"]["edl"]:
+        for cand in (os.path.join(APP_DIR, "edl", "edl_run.py"),
+                     os.path.join(APP_DIR, "edl", "edl.py")):
+            if os.path.exists(cand):
+                info["tools"]["edl"] = cand
+                break
     if info["tools"]["adb"]:
-        r = run_cmd('"%s" devices -l' % info["tools"]["adb"], 15)
+        r = run_cmd([info["tools"]["adb"], "devices", "-l"], 15)
         lines = [l for l in r["out"].splitlines()[1:] if l.strip()]
         info["devices"]["adb"] = lines
     if info["tools"]["fastboot"]:
-        r = run_cmd('"%s" devices' % info["tools"]["fastboot"], 15)
+        r = run_cmd([info["tools"]["fastboot"], "devices"], 15)
         info["devices"]["fastboot"] = [l for l in r["out"].splitlines() if l.strip()]
-        r2 = run_cmd('"%s" getvar current-slot' % info["tools"]["fastboot"], 15)
-        info["devices"]["fastboot_slot"] = r2["out"] or r2["err"]
+        if info["devices"]["fastboot"]:
+            r2 = run_cmd([info["tools"]["fastboot"], "getvar", "current-slot"], 15)
+            info["devices"]["fastboot_slot"] = r2["out"] or r2["err"]
+        else:
+            info["devices"]["fastboot_slot"] = "无 fastboot 设备"
     sysname = platform.system().lower()
     try:
         if sysname == "linux":
-            r = run_cmd("lsusb", 8)
+            r = run_cmd(["lsusb"], 8)
             info["edl_9008"] = "05c6:9008" in r["out"].lower()
         elif sysname == "windows":
-            r = run_cmd('powershell -NoProfile -Command "Get-PnpDevice -PresentOnly | '
-                        'Where-Object { $_.InstanceId -match \'VID_05C6&PID_9008\' } | '
-                        'Select-Object -ExpandProperty FriendlyName"', 20)
+            r = run_cmd(["powershell", "-NoProfile", "-Command",
+                         "Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match "
+                         "'VID_05C6&PID_9008' } | Select-Object -ExpandProperty FriendlyName"], 20)
             info["edl_9008"] = bool(r["out"].strip())
         else:
-            r = run_cmd("system_profiler SPUSBDataType", 20)
+            r = run_cmd(["system_profiler", "SPUSBDataType"], 20)
             info["edl_9008"] = "9008" in r["out"]
     except Exception:
         info["edl_9008"] = None
@@ -167,15 +183,15 @@ def run_selfcheck_on_device(outdir=None):
     if not adb:
         return {"ok": False, "path": p, "out": "", "err": "没有 adb，自检要在设备上跑",
                 "hint": "platform-tools 里没有 adb，PATH 里也没有。把 adb.exe 放回 platform-tools/ 再试"}
-    r = run_cmd('"%s" get-state' % adb, 15)
+    r = run_cmd([adb, "get-state"], 15)
     if (r["out"] or "").strip() != "device":
         return {"ok": False, "path": p, "out": "", "err": "设备未连接（adb get-state 不是 device）",
                 "hint": "开 USB 调试并授权，或先 adb devices 确认"}
     remote = "/data/local/tmp/" + os.path.basename(p)
-    r1 = run_cmd('"%s" push "%s" %s' % (adb, p, remote), 30)
+    r1 = run_cmd([adb, "push", p, remote], 30)
     if r1["rc"] != 0:
         return {"ok": False, "path": p, "out": r1["out"], "err": r1["err"], "hint": "push 失败"}
-    r2 = run_cmd('"%s" shell sh %s' % (adb, remote), 60)
+    r2 = run_cmd([adb, "shell", "sh", remote], 60)
     return {"ok": r2["rc"] == 0, "path": p, "out": r2["out"], "err": r2["err"], "hint": ""}
 
 
@@ -439,7 +455,7 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if not argv:
         return serve(8765, "127.0.0.1", True) or 0
-    ap = argparse.ArgumentParser(description=APP)
+    ap = argparse.ArgumentParser(prog="playkit.py", description=APP)
     sub = ap.add_subparsers(dest="cmd")
     sub.add_parser("device", help="设备与环境检测")
     sub.add_parser("matrix", help="打印能力矩阵")

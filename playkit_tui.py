@@ -720,9 +720,12 @@ def run_line(cmd):
     if os.path.isdir(pt):
         env["PATH"] = pt + os.pathsep + env.get("PATH", "")
         env["ANDROID_HOME"] = BASE
+    argv = shlex.split(cmd, posix=(os.name != "nt"))
+    if os.name == "nt":
+        argv = [a.strip('"') for a in argv]
     try:
-        r = subprocess.run(cmd, shell=True, capture_output=True, text=True,
-                           timeout=180, cwd=BASE, env=env)
+        r = subprocess.run(argv, capture_output=True, text=True, timeout=180, cwd=BASE, env=env,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         return r.returncode, r.stdout or "", r.stderr or ""
     except subprocess.TimeoutExpired:
         return 124, "", "180 秒超时"
@@ -1701,6 +1704,14 @@ def main(argv=None):
     if idx is not None:
         import slot_tool
         return slot_tool.main(argv[idx:])
+
+    # 非交互终端（管道 / 重定向 / 被脚本调用）不进菜单，否则 input() 直接 EOFError
+    if not sys.stdin.isatty():
+        print("  当前不是交互终端，无法进入菜单。")
+        print("  命令行用法：playkit.py <子命令>     例：playkit.py matrix")
+        print("  子命令：device / matrix / module / selfcheck / env / backups / report / fw-check")
+        print("  只查数据：playkit_tui.py --stats / --detect / --groups / --search 关键词")
+        return 2
 
     while True:
         menu(caps)

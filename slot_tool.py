@@ -196,10 +196,10 @@ def _detect_platform_raw():
         pass
     if os.name == "nt":
         try:
-            r = subprocess.run('powershell -NoProfile -Command "Get-PnpDevice -PresentOnly | '
-                               'Where-Object {{ $_.InstanceId -match \'VID_05C6&PID_9008\' }} | '
-                               'Select-Object -ExpandProperty InstanceId"',
-                               shell=True, capture_output=True, text=True, timeout=20)
+            r = subprocess.run(["powershell", "-NoProfile", "-Command",
+                                "Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match "
+                                "'VID_05C6&PID_9008' } | Select-Object -ExpandProperty InstanceId"],
+                               capture_output=True, text=True, timeout=20, creationflags=_NFLAGS)
             if (r.stdout or "").strip():
                 return "qualcomm-edl", "高通 EDL（PnP 识别）", True
         except Exception:
@@ -1280,11 +1280,11 @@ def _device_present_raw():
         pass
     # ② Windows：查 PnP 设备表，不依赖驱动类型
     if os.name == "nt":
-        ps = ("powershell -NoProfile -Command \"Get-PnpDevice -PresentOnly | "
-              "Where-Object {{ $_.InstanceId -match 'VID_05C6&PID_9008' }} | "
-              "Select-Object -ExpandProperty InstanceId\"")
+        ps = ["powershell", "-NoProfile", "-Command",
+              "Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match "
+              "'VID_05C6&PID_9008' } | Select-Object -ExpandProperty InstanceId"]
         try:
-            r = subprocess.run(ps, shell=True, capture_output=True, text=True, timeout=25)
+            r = subprocess.run(ps, capture_output=True, text=True, timeout=25, creationflags=_NFLAGS)
             if (r.stdout or "").strip():
                 return True
             if r.returncode == 0:

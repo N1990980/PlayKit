@@ -2,6 +2,17 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.1.2] - 2026-12-25
+
+### 修复
+
+- **`playkit.py device` 永久卡死**：`run_cmd` 用 `shell=True`，超时只杀 cmd 外壳，真正的 `fastboot.exe` 变成孤儿进程继续占着管道；且无设备时仍执行 `fastboot getvar current-slot`，无限打印 `< waiting for any device >`。改为列表参数直接调用、带 `CREATE_NO_WINDOW`、超时整组结束，且只在 `fastboot devices` 有输出时才查槽位
+- `playkit_tui.py`、`slot_tool.py` 同类 `shell=True` 调 PowerShell 的写法一并改为列表调用，避免`shel​l`下路径带空格或中文被拆断
+- **exe 版 `PlayKit.exe <子命令>` 不能跑**：启动钩子把任何参数都丢给控制台界面，`PlayKit.exe matrix` 会进菜单并抛 `EOFError`。现改为按参数分流：已知子命令交给 CLI、`.py` 脚本用 runpy 跑、`--xx` 开关交给界面
+- 无参数且标准输入不是终端（管道 / 重定向）时，不再进菜单，改为打印命令行用法后退出
+- 补齐 exe 包内缺失的 `version.py`、`BUILD_INFO.json`、`tools_extra.py` 与 `env/backups/report/fw-check` 四个子命令，使 exe 与源码版能力一致
+- 移除包内两个空 `__pycache__` 目录
+
 ## [1.1.1] - 2026-12-25
 
 ### 修复
