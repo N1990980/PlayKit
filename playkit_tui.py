@@ -619,7 +619,12 @@ def selfcheck():
 
 
 def tool_path(name):
-    """内置 platform-tools 优先（仅 Windows），否则回落 PATH。"""
+    """内置 platform-tools 优先（仅 Windows），edl 走随包脚本，否则回落 PATH。"""
+    if name == "edl":
+        for rel in (("edl", "edl_run.py"), ("edl", "edl.py"), ("edl", "edl")):
+            cand = os.path.join(BASE, *rel)
+            if os.path.exists(cand):
+                return cand
     base = os.path.join(BASE, "platform-tools")
     exts = (".exe",) if os.name == "nt" else ("",)
     for ext in exts:

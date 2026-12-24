@@ -1,0 +1,90 @@
+PlayKit 命令行总表
+==============================================================================
+
+【怎么调用】
+  免安装包：PlayKit.exe <命令> [参数]        例：PlayKit.exe matrix
+  源码版　：python playkit.py <命令> [参数]   例：python playkit.py matrix
+  查资料·看条目：python playkit_tui.py <开关>  或  PlayKit.exe 里用下面的别名
+
+  ⚠ 不要写 PlayKit.exe --auto 这种带横线的形式：PlayKit.exe 本质是 python.exe，
+    CPython 会先把 --auto 当成自己的选项拒掉，命令根本到不了程序里。
+    带横线的开关只用于 `python playkit_tui.py --xxx`；在 PlayKit.exe 下请用下面的
+    别名命令（不带横线），两者等价。
+
+一、环境与诊断（不碰设备，随时可跑）
+------------------------------------------------------------------------------
+  PlayKit.exe device        设备与工具链检测，输出 JSON（没接设备也能跑，2–4 秒返回）
+  PlayKit.exe env           环境与工具链就位检查
+  PlayKit.exe backups       本地备份镜像清单
+  PlayKit.exe report        导出环境与设备 Markdown 报告
+  PlayKit.exe fw-check X.zip [md5]   固件包 sha256 / md5 校验
+  PlayKit.exe selfcheck     生成隐藏环境自检脚本（--run 顺带执行）
+  PlayKit.exe module 名称 ID          生成 Magisk 模块
+
+二、查询知识库（不需要设备、不需要 loader）
+------------------------------------------------------------------------------
+  PlayKit.exe matrix        打印全部条目（分组 + 每条一行）
+  PlayKit.exe list          条目总表（组号.条号 + 标题）
+  PlayKit.exe groups        只列分组与条目数
+  PlayKit.exe item 8.19     看某一条的完整正文
+  PlayKit.exe grep edl      只搜标题
+  PlayKit.exe search 9008   全文搜索，输出 组.条 + 组名 + 标题 + 命中位置
+  PlayKit.exe stats         组数 / 条目 / 正文字数 / 平均每条
+  PlayKit.exe hwid 8650     查设备握手库
+  PlayKit.exe fw-list X.zip 列固件包内文件（体积升序）
+  PlayKit.exe export md     导出成 Markdown
+
+三、设备操作（需要真机；同样的能力在 TUI 里按 t 进切槽菜单）
+------------------------------------------------------------------------------
+  PlayKit.exe detect          看设备型号、系统版本、当前槽位
+  PlayKit.exe slot-status     只看当前在哪个槽
+  PlayKit.exe scan            只读侦察：平台、分区名、槽位偏移（不写任何东西）
+  PlayKit.exe diag            逐项诊断为什么切不过去
+  PlayKit.exe deep            诊断时 reset 并复读，查 bootloader 是否回退
+  PlayKit.exe prepare         自动找 loader、生成 vbmeta、读分区表
+  PlayKit.exe test-loader X   拿指定 loader 试能不能用
+  PlayKit.exe auto            读当前槽，自动切到另一个
+  PlayKit.exe auto-a          全自动切回 A 槽
+  PlayKit.exe auto-b          全自动切到 B 槽
+  PlayKit.exe enter-edl       自动把设备推进 9008（adb / fastboot 两条路）
+  PlayKit.exe to a            指定切 A（可配 via edl）
+  PlayKit.exe to b via edl    强制走 9008 通道切 B
+  PlayKit.exe loader X        指定 loader 路径
+  PlayKit.exe rollback X.img  用备份回滚 misc
+  PlayKit.exe dry-run         只检查不写入
+  PlayKit.exe no-reset        不自动重启
+  PlayKit.exe force           A 槽不完整也切
+  PlayKit.exe dump-gpt        读 GPT，落 gpt_YYYYmmdd_HHMMSS.txt
+  PlayKit.exe backup-part misc  单独备份一个分区（misc / boot_a / …）
+
+四、其它
+------------------------------------------------------------------------------
+  PlayKit.exe                （双击）进控制台菜单
+  PlayKit.exe serve          起本地网页界面（默认 http://127.0.0.1:8765）
+  PlayKit.exe --help         ← 不行，见上面警告；看帮助用 PlayKit.exe serve 或本文档
+
+五、退出码（脚本判断用）
+------------------------------------------------------------------------------
+  0    成功
+  1    参数或运行期错误
+  2    没找到 loader / 文件不存在 / 设备不在线 / 全部候选失败
+  3    设备不在 9008
+  4    写入被拒（写保护）
+  5    回读不符，已自动回滚
+
+六、脚本调用示例
+------------------------------------------------------------------------------
+  @echo off
+  PlayKit.exe enter-edl
+  if errorlevel 1 goto manual
+  PlayKit.exe auto-a
+  if errorlevel 1 echo 自动失败，看日志
+
+  PlayKit.exe slot-status
+  if "%errorlevel%"=="0" echo 已在目标槽
+
+七、离线可用性
+------------------------------------------------------------------------------
+  第二节全部命令 + device / env / backups / report / fw-check 都不需要设备、
+  不需要 loader，任何时候都能跑。第三节的命令没设备时会明确报「无设备」并退出，
+  不会挂着等（1.1.2 起修掉了 fastboot 孤儿进程导致的永久卡死）。

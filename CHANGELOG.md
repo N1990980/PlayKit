@@ -12,6 +12,10 @@
 - 无参数且标准输入不是终端（管道 / 重定向）时，不再进菜单，改为打印命令行用法后退出
 - 补齐 exe 包内缺失的 `version.py`、`BUILD_INFO.json`、`tools_extra.py` 与 `env/backups/report/fw-check` 四个子命令，使 exe 与源码版能力一致
 - 移除包内两个空 `__pycache__` 目录
+- 新增**不带横线的命令别名**：`PlayKit.exe auto / slot-status / detect / list / item 8.19 / grep 9008 / stats / hwid 8650` 等，共 30 个（`PlayKit.exe --auto` 这种写法被 CPython 在启动前拒掉，从来跑不通，现在有等价写法）
+- `CLI_REF.txt` 按实际可用形式重写：原文档通篇是 `PlayKit.exe --xxx`，逐条都跑不起来
+- exe 包内的 `capabilities.json` 是旧数据（64 组 / 1258 条），与 zip、仓库（63 组 / 1265 条）不一致，已同步
+- `--detect` 面板把随包的 `edl/edl_run.py` 误报成「缺」，已修
 
 ## [1.1.1] - 2026-12-25
 

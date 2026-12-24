@@ -27,6 +27,23 @@ _done = False
 _SUBCMDS = ("device", "matrix", "module", "selfcheck", "env",
             "backups", "report", "fw-check", "serve")
 
+# 不带横线的命令别名 → TUI / slot_tool 的原开关。
+# 为什么需要：PlayKit.exe 是 python.exe，CPython 在 site 阶段之前就把 --xxx 当成
+# 自己的未知选项拒掉，所以 `PlayKit.exe --auto` 永远跑不起来；改叫 `PlayKit.exe auto`。
+_ALIAS = {
+    "auto": "--auto", "auto-a": "--auto-a", "auto-b": "--auto-b",
+    "enter-edl": "--enter-edl", "slot-status": "--slot-status",
+    "detect": "--detect", "scan": "--scan", "diag": "--diag", "deep": "--deep",
+    "prepare": "--prepare", "test-loader": "--test-loader",
+    "to": "--to", "via": "--via", "loader": "--loader",
+    "rollback": "--rollback", "dry-run": "--dry-run",
+    "no-reset": "--no-reset", "force": "--force",
+    "list": "--list", "groups": "--groups", "grep": "--grep",
+    "item": "--item", "hwid": "--hwid", "stats": "--stats",
+    "search": "--search", "fw-list": "--fw-list", "export": "--export",
+    "dump-gpt": "--dump-gpt", "backup-part": "--backup-part",
+}
+
 
 def _raw_argv():
     """取真正的命令行参数。
@@ -107,7 +124,11 @@ def boot():
             _flush()
             os._exit(2)
 
-        # 3. TUI 自己的开关，或没有参数 → 控制台界面
+        # 3. 别名命令（不带横线）→ 还原成 TUI 的开关
+        if first and first.lower() in _ALIAS:
+            args = [_ALIAS[first.lower()]] + list(args[1:])
+
+        # 4. TUI 自己的开关，或没有参数 → 控制台界面
         rc = playkit_tui.main(args)
         _flush()
         os._exit(rc if isinstance(rc, int) else 0)
