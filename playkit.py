@@ -476,7 +476,41 @@ def main(argv=None):
     pv.add_argument("--port", type=int, default=8765)
     pv.add_argument("--host", default="127.0.0.1")
     pv.add_argument("--open", action="store_true")
+
+    # ---- 纯查询类：源码版必须也能直接跑（1.1.2 之前只有 TUI 有，CLI 报 invalid choice）----
+    sub.add_parser("stats", help="组数 / 条目 / 正文字数 / 平均每条")
+    sub.add_parser("groups", help="只列分组与条目数")
+    sub.add_parser("list", help="条目总表（组号.条号 + 标题）")
+    pi = sub.add_parser("item", help="看某一条的完整正文")
+    pi.add_argument("id")
+    pg = sub.add_parser("grep", help="只搜标题")
+    pg.add_argument("q")
+    psh = sub.add_parser("search", help="全文搜索")
+    psh.add_argument("q")
+    ph = sub.add_parser("hwid", help="查设备握手库")
+    ph.add_argument("q")
+    pfl = sub.add_parser("fw-list", help="列固件包内文件")
+    pfl.add_argument("path")
+    px = sub.add_parser("export", help="导出成 Markdown")
+    px.add_argument("fmt", nargs="?", default="md")
     a = ap.parse_args(argv)
+
+    # 查询类统一转给 TUI 的同一份实现，保证两条入口输出完全一致
+    _TUI_MAP = {"stats": [], "groups": [], "list": [],
+                "item": [], "grep": [], "search": [], "hwid": [],
+                "fw-list": [], "export": []}
+    if a.cmd in _TUI_MAP:
+        import playkit_tui as _tui
+        _args = ["--" + a.cmd]
+        if a.cmd in ("item", "grep", "search", "hwid", "fw-list"):
+            _args.append(getattr(a, "id", None) or getattr(a, "q", None) or a.path)
+        elif a.cmd == "export":
+            _args.append(a.fmt or "md")
+        try:
+            rc = _tui.main(_args)
+        except SystemExit as e:
+            rc = getattr(e, "code", 0) or 0
+        return rc if isinstance(rc, int) else 0
 
     if a.cmd == "device":
         print(json.dumps(detect(), ensure_ascii=False, indent=1))

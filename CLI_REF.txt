@@ -6,6 +6,11 @@ PlayKit 命令行总表
   源码版　：python playkit.py <命令> [参数]   例：python playkit.py matrix
   查资料·看条目：python playkit_tui.py <开关>  或  PlayKit.exe 里用下面的别名
 
+  ✔ 自 1.1.3 起，第二节的查询命令源码版也能直接用同名子命令，不必再敲 TUI 开关：
+      python playkit.py stats | groups | list | item 8.19 | grep 9008
+      python playkit.py search 9008 | hwid 8650 | fw-list X.zip | export md
+    两个入口共用同一份实现，输出完全一致。
+
   ⚠ 不要写 PlayKit.exe --auto 这种带横线的形式：PlayKit.exe 本质是 python.exe，
     CPython 会先把 --auto 当成自己的选项拒掉，命令根本到不了程序里。
     带横线的开关只用于 `python playkit_tui.py --xxx`；在 PlayKit.exe 下请用下面的

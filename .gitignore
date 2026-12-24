@@ -43,3 +43,9 @@ PlayKit_单文件.bat
 *.exe
 *.7z
 PlayKit_*/
+
+# 跑测产物
+audit_out/
+PlayKit_export_*.md
+PlayKit_report_*.md
+com.audit.mod.zip
