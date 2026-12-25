@@ -31,6 +31,63 @@ DEVICE_CMDS = {
 # 需要交互，不自动跑
 INTERACTIVE = {"serve", "tui"}
 
+# ---- 跑测副作用保护 ----------------------------------------------------------
+# 部分命令会往仓库根落盘：selfcheck 重写 selfcheck.sh、report 生成
+# PlayKit_report_*.md、export 生成 PlayKit_export_*.md、module 生成
+# com.audit.mod.zip。跑测前快照、跑测后复原，保证 git status 不被污染。
+_JUNK = ("PlayKit_report_*.md", "PlayKit_export_*.md", "com.audit.mod.zip")
+
+
+def _junk_files():
+    import glob
+    got = []
+    for pat in _JUNK:
+        got.extend(glob.glob(os.path.join(SRC, pat)))
+    return set(got)
+
+
+def snapshot_side_effects():
+    sc = os.path.join(SRC, "selfcheck.sh")
+    old = mode = None
+    if os.path.exists(sc):
+        with open(sc, "rb") as f:
+            old = f.read()
+        mode = os.stat(sc).st_mode
+    return {"selfcheck": (sc, old, mode), "junk": _junk_files()}
+
+
+def restore_side_effects(snap):
+    """把被跑测改写的仓库文件恢复原样，并清掉跑测新生成的产物。返回处置说明。"""
+    notes = []
+    path, old, mode = snap["selfcheck"]
+    try:
+        if old is not None:
+            cur = None
+            if os.path.exists(path):
+                with open(path, "rb") as f:
+                    cur = f.read()
+            # selfcheck 会重写文件并 chmod +x；内容与权限都要比对复原
+            if cur != old:
+                with open(path, "wb") as f:
+                    f.write(old)
+                notes.append("已复原 selfcheck.sh 内容")
+            if mode is not None and os.stat(path).st_mode != mode:
+                os.chmod(path, mode)
+                notes.append("已复原 selfcheck.sh 权限")
+        elif os.path.exists(path):
+            os.remove(path)
+            notes.append("已删除跑测生成的 selfcheck.sh")
+    except Exception as e:
+        notes.append("selfcheck.sh 复原失败：%s" % e)
+    for fp in sorted(_junk_files() - snap["junk"]):
+        try:
+            os.remove(fp)
+            notes.append("已清理 " + os.path.basename(fp))
+        except Exception as e:
+            notes.append("清理失败 %s：%s" % (os.path.basename(fp), e))
+    return notes
+
+
 
 def fixtures(work):
     """生成跑测用的假固件包与假 loader。"""
@@ -149,6 +206,7 @@ def main():
     ap.add_argument("--only", default="")
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
+    snap = snapshot_side_effects()
     work = tempfile.mkdtemp(prefix="pkaudit-")
     zp, sha, ld = fixtures(work)
     cases = [c for c in build_cases(zp, sha, ld) if not a.only or a.only in c["name"]]
@@ -175,6 +233,9 @@ def main():
                    "rate": round(100.0 * len(passed) / total, 1) if total else 0,
                    "results": results}, f, ensure_ascii=False, indent=1)
     shutil.rmtree(work, ignore_errors=True)
+    notes = restore_side_effects(snap)
+    if notes:
+        print("\n副作用处置：" + ("；".join(notes)))
     return 0
 
 
