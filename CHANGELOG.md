@@ -2,7 +2,18 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [1.1.3] - 2026-12-25
+## [1.1.3] - 2026-12-26
+
+### 修复
+
+- **真机上 13 条 loader / EDL 命令集体「点了没反应」**：`slot_tool.auto_loaders()` 把每个盘根（`C:\`、`F:\`…）当成搜索根，对每个根执行 `glob.glob(rp, "**", recursive=True)`，
+  而 40 秒预算只在每换一个根时检查一次——进了 C 盘那一轮就变成不可中断的全盘遍历（实测 `auto_loaders()` 超过 100 秒不返回）。
+  所有要 loader 的命令都先走 `_ldr()` → `auto_loaders()`，于是 `deep` / `auto` / `to` / `via` / `rollback` / `dump-gpt` / `backup-part` / `enter-edl` / `dry-run` / `no-reset` / `force` 全部假死。
+  改为 `os.walk` 逐目录检查预算（可随时中断）、盘根只浅扫 3 层（`DRIVE_ROOT_DEEP`）、跳过 `Windows` / `Program Files` / `AppData` / `node_modules` 等大目录
+- 无设备时不再白跑一遍 loader 搜索：`dump-gpt` / `backup-part` 先判 `device_present()` 再找 loader，并统一以退出码 2 + 「× 9008 不在线：插线进 EDL 再试」返回
+- **界面页脚 `foot()` 非交互调用无限等待**：`input("回车返回")` 未做终端判断，脚本 / 重定向 / `stdin=NUL` 调用时一直阻塞，`matrix` / `list` 等页面因此超时。
+  非 TTY 时直接返回，EOF / Ctrl-C 也不再抛栈
+- **`detect` 在无终端时退出码 3**：`foot()` 的 `input()` 读到 EOF 抛 `EOFError`，被启动钩子的 `except BaseException` 兜住并 `os._exit(3)`，表现为「看一眼就报错」。随 `foot()` 修复，现在返回 0
 
 ### 新增
 

@@ -293,13 +293,60 @@ def hwid_find(text):
     return out
 
 
+# 盘根（C:\ F:\ …）只浅扫的默认深度：全盘深挖会让 Metro 应用目录等拖到几分钟
+DRIVE_ROOT_DEEP = 3
+
+# 遍历时整枝跳过的目录名（体积巨大且几乎不可能放 loader）
+_SKIP_DIRS = {
+    "windows", "program files", "program files (x86)", "programdata",
+    "$recycle.bin", "system volume information", "recovery", "perflogs",
+    "msocache", "windows.old", "appdata", "node_modules", "__pycache__",
+    "site-packages", ".git", ".cache", ".npm", ".gradle", ".cargo",
+}
+
+
+def _walk_collect(root, deep, deadline, hits):
+    """在 root 下按深度找 loader 文件，每个目录都检查 deadline，可随时中断。
+
+    用 os.walk 而不是 glob(recursive=True)：glob 在盘根上是一次不可中断的
+    全盘遍历，预算形同虚设。返回 True 表示因超预算而中断。
+    """
+    import fnmatch
+    base = root.rstrip("\\/")
+    base_depth = base.count(os.sep)
+    for dirpath, dirnames, filenames in os.walk(root, onerror=lambda e: None):
+        if time.time() > deadline:
+            return True
+        depth = dirpath.rstrip("\\/").count(os.sep) - base_depth
+        if depth >= deep:
+            dirnames[:] = []
+        else:
+            dirnames[:] = [d for d in dirnames
+                           if d.lower() not in _SKIP_DIRS and not d.startswith(".")]
+        for fn in filenames:
+            ln = fn.lower()
+            if ln.endswith((".py", ".pyc")):
+                continue
+            if not any(fnmatch.fnmatch(ln, p.lower()) for p in LOADER_PAT):
+                continue
+            f = os.path.join(dirpath, fn)
+            try:
+                if os.path.getsize(f) < 200 * 1024:
+                    continue
+            except OSError:
+                continue
+            hits.append(f)
+    return False
+
+
 def auto_loaders(deep=4, budget=40.0):
     """全自动找 loader：桌面/下载/文档/各盘/脚本目录，按可用优先级排序。
 
     优先级：devprg（官方签名，Sahara 必过）> firehose > 其他 elf。
     """
-    import glob, time
+    import time
     t0 = time.time()
+    deadline = t0 + budget
     home = os.path.expanduser("~")
     roots = []
     for sub in ("Desktop", "Downloads", "Documents", "桌面", "下载", "文档",
@@ -307,37 +354,30 @@ def auto_loaders(deep=4, budget=40.0):
         for base in (home, os.path.join(home, "Desktop"), home):
             q = os.path.join(base, sub)
             if os.path.isdir(q):
-                roots.append(q)
+                roots.append((q, deep))
     env_dir = os.environ.get("PLAYKIT_LOADER_DIR", "")
     if env_dir and os.path.isdir(env_dir):
-        roots.insert(0, env_dir)          # 指定目录最优先
+        roots.insert(0, (env_dir, deep + 2))   # 指定目录最优先，可扫更深
     here = os.path.dirname(os.path.abspath(__file__))
-    roots += [here, os.getcwd(),
-              os.path.join(here, "images"), os.path.join(os.getcwd(), "images")]
+    roots += [(here, deep), (os.getcwd(), deep),
+              (os.path.join(here, "images"), deep),
+              (os.path.join(os.getcwd(), "images"), deep)]
     if os.name == "nt":
         import string
         for d in string.ascii_uppercase:
             q = d + ":\\"
             if os.path.isdir(q):
-                roots.append(q)
+                roots.append((q, DRIVE_ROOT_DEEP))   # 盘根只浅扫，禁止全盘深挖
     seen, hits = set(), []
-    for root in roots:
-        if time.time() - t0 > budget:
+    for root, dpt in roots:
+        if time.time() > deadline:
             break
         rp = os.path.realpath(root)
         if rp in seen or not os.path.isdir(rp):
             continue
         seen.add(rp)
-        for pat in LOADER_PAT:
-            for f in glob.glob(os.path.join(rp, "**", pat), recursive=(deep > 1)):
-                if f.lower().endswith((".py", ".pyc")):
-                    continue
-                try:
-                    if os.path.getsize(f) < 200 * 1024:
-                        continue
-                except OSError:
-                    continue
-                hits.append(f)
+        if _walk_collect(rp, dpt, deadline, hits):
+            break          # 预算用尽，带着已有结果返回
     uniq, seen_file = [], set()
     for f in hits:
         k = os.path.realpath(f).lower()
@@ -1052,13 +1092,13 @@ def dump_gpt(a):
     if not cmd:
         log("× 找不到 edl")
         return 2
+    if not device_present():
+        log("× 9008 不在线：插线进 EDL 再试")
+        return 2
     ldr = _ldr(a)
     if not ldr:
         log("× 没找到 loader，先放一个 xbl_s_devprg_ns.melf 或 prog_firehose_ddr.elf")
         return 2
-    if not device_present():
-        log("× 9008 不在线")
-        return 3
     log("读 GPT（loader: %s）…" % os.path.basename(ldr))
     r = run(list(cmd) + ["--loader=%s" % ldr, "printgpt"], 150)
     txt = (r.get("out") or "") + (r.get("err") or "")
@@ -1091,13 +1131,13 @@ def backup_part(a, part):
     if not cmd:
         log("× 找不到 edl")
         return 2
+    if not device_present():
+        log("× 9008 不在线：插线进 EDL 再试")
+        return 2
     ldr = _ldr(a)
     if not ldr:
         log("× 没找到 loader")
         return 2
-    if not device_present():
-        log("× 9008 不在线")
-        return 3
     out = "%s_%s.img" % (part, time.strftime("%Y%m%d_%H%M%S"))
     log("备份分区 %s → %s" % (part, out))
     r = run(list(cmd) + ["--loader=%s" % ldr, "r", part, out], 600)

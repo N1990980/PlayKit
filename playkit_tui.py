@@ -540,7 +540,16 @@ def page(title, note=""):
 def foot(prompt="回车返回"):
     print()
     print("  " + hr())
-    input("   %s%s%s " % (C.D, prompt, C.R))
+    # 非交互（管道 / 重定向 / 脚本调用 / stdin=NUL）：不等回车，避免无限等待
+    try:
+        if not sys.stdin.isatty():
+            return
+    except Exception:
+        return
+    try:
+        input("   %s%s%s " % (C.D, prompt, C.R))
+    except (EOFError, KeyboardInterrupt):
+        pass
 
 
 def detect():
