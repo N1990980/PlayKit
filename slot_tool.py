@@ -710,6 +710,10 @@ def fb(args, timeout=90):
 
 def fastboot_slot():
     """返回 (当前槽, 是否已解锁) 或 None。"""
+    # 先看 fastboot 有没有设备：没有就立刻返回，别让 getvar 各等 60 秒
+    r0 = fb(["devices"], 20)
+    if not (r0["out"] or "").strip():
+        return None
     r = fb(["getvar", "current-slot"], 60)
     blob = (r["out"] + r["err"]).lower()
     import re as _re

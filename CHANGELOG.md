@@ -6,11 +6,15 @@
 
 ### 修复
 
+- **`to a` / `to b` 在无 fastboot 设备时白等 100 秒以上**：`fastboot_slot()` 直接连发两条 `fastboot getvar`（各 60 秒超时），设备不在 BL 时代价是 120 秒，
+  CLI 看起来就是「卡住」。现在先跑 `fastboot devices`（20 秒），没有设备立即返回 `None`，按原逻辑落到 EDL 分支并给出「× 9008 不在线」提示（真机实测 3.01 秒、rc=2）
 - **真机上 13 条 loader / EDL 命令集体「点了没反应」**：`slot_tool.auto_loaders()` 把每个盘根（`C:\`、`F:\`…）当成搜索根，对每个根执行 `glob.glob(rp, "**", recursive=True)`，
   而 40 秒预算只在每换一个根时检查一次——进了 C 盘那一轮就变成不可中断的全盘遍历（实测 `auto_loaders()` 超过 100 秒不返回）。
   所有要 loader 的命令都先走 `_ldr()` → `auto_loaders()`，于是 `deep` / `auto` / `to` / `via` / `rollback` / `dump-gpt` / `backup-part` / `enter-edl` / `dry-run` / `no-reset` / `force` 全部假死。
   改为 `os.walk` 逐目录检查预算（可随时中断）、盘根只浅扫 3 层（`DRIVE_ROOT_DEEP`）、跳过 `Windows` / `Program Files` / `AppData` / `node_modules` 等大目录
 - 无设备时不再白跑一遍 loader 搜索：`dump-gpt` / `backup-part` 先判 `device_present()` 再找 loader，并统一以退出码 2 + 「× 9008 不在线：插线进 EDL 再试」返回
+- **`auto` / `auto-a` / `auto-b` / `to` / `rollback` 推不进 9008 后还起 edl 空等**：手机在 adb 但 BL 拒绝 `reboot edl` 时，流程不看 9008 是否在线就起 edl 跑 `printgpt`（120 秒超时），试 loader 最多 6 份 × 120 秒、回滚写分区 300 秒。
+  现在 `do_switch` 第①步、试 loader 循环前、`do_rollback` 都先判 `device_present()`，不在线即返回 2 并说明「当前模式：adb，先跑 --enter-edl」（真机实测 `deep`/`rollback`/`dry-run` 从 30 秒超时降到 2.7 秒，`auto` 保留合法的 25 秒等待后 rc=2 退出）
 - **界面页脚 `foot()` 非交互调用无限等待**：`input("回车返回")` 未做终端判断，脚本 / 重定向 / `stdin=NUL` 调用时一直阻塞，`matrix` / `list` 等页面因此超时。
   非 TTY 时直接返回，EOF / Ctrl-C 也不再抛栈
 - **`detect` 在无终端时退出码 3**：`foot()` 的 `input()` 读到 EOF 抛 `EOFError`，被启动钩子的 `except BaseException` 兜住并 `os._exit(3)`，表现为「看一眼就报错」。随 `foot()` 修复，现在返回 0
