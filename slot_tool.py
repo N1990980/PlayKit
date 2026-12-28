@@ -587,6 +587,11 @@ def auto_slot(target="a", via="edl", edl=""):
     for i, f in enumerate(lds[:8], 1):
         log("  %d. %-46s %6.1f MB" % (i, os.path.basename(f)[:46], os.path.getsize(f) / 1048576))
     log("─" * 56)
+    # 没有 9008 设备时试 loader 毫无意义：每试一份都要起一次 edl 并等到超时
+    if not device_present():
+        log("× 9008 不在线，不再逐个试 loader（当前模式：%s）" % device_state())
+        log("· 插线进 EDL（或先跑 --enter-edl 推一把）后重来")
+        return 2
     for f in lds[:6]:
         log("试 %s" % os.path.basename(f))
         a = argparse.Namespace(edl=edl, loader=f, memory=None, via=via,
@@ -1164,7 +1169,11 @@ def do_switch(a):
     work = a.workdir or os.getcwd()
     os.makedirs(work, exist_ok=True)
 
-    # 1 设备在线
+    # 1 设备在线（没有 9008 就先说话，别起 edl 干等 120 秒）
+    if not device_present():
+        log("× 9008 不在线（当前模式：%s）：插线进 EDL 再试" % device_state())
+        log("· 已在 adb 但进不了 9008：先跑 --enter-edl，或按提示手动进")
+        return 2
     log("① 检查 9008 设备…")
     r = run(base + ["printgpt"], 120)
     txt = (r["out"] + r["err"]).lower()
@@ -1494,6 +1503,9 @@ def do_rollback(a):
         return 2
     if not os.path.exists(a.rollback):
         log("× 备份文件不存在：%s" % a.rollback)
+        return 2
+    if not device_present():
+        log("× 9008 不在线（当前模式：%s）：插线进 EDL 再回滚" % device_state())
         return 2
     slot, _ = read_slot(a.rollback)
     log("回滚 %s（其中槽位 = %r）" % (a.rollback, slot))
