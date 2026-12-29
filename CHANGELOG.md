@@ -23,7 +23,7 @@
 
 - `playkit.py` 补齐 9 个纯查询子命令：`stats` / `groups` / `list` / `item` / `grep` / `search` / `hwid` / `fw-list` / `export`。此前这些只存在于界面（`playkit_tui.py --stats` 等），
   源码版按 `CLI_REF.txt` 写的 `python playkit.py stats` 会直接 `invalid choice` 退出；现在两个入口共用同一份实现，输出逐字一致
-- 新增自动化跑测脚本 `audit/run_audit.py`：从 `CLI_REF.txt` + argparse 子命令 + TUI 开关 + 免横线别名表合并出全部命令，逐条执行并统计可用率，产出 `results.json`
+- 新增自动化跑测脚本 `scripts/run_audit.py`：从 `CLI_REF.txt` + argparse 子命令 + TUI 开关 + 免横线别名表合并出全部命令，逐条执行并统计可用率，产出 `results.json`
 
 ### 变更
 
