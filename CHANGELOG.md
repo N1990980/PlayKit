@@ -27,6 +27,7 @@
 
 ### 变更
 
+- `docs/CLI_REF.md` 开头补「调用形式」小节：免安装包用不带横线的 `PlayKit.exe auto`，带横线的 `--xxx` 只属于 `playkit_tui.py` / `slot_tool.py`。此前该文档各节只写 `--auto` 这类开关名，README 又把它当「完整参数」链过去，exe 用户照抄 `PlayKit.exe --auto` 必被 CPython 拒掉
 - 全量跑测口径：66 条命令，可用率从 84.8%（56/66）提升到 100%（66/66）；`--memory ufs` 等 EDL 类命令在源码目录（不带 `edl/`）下以 rc=2「找不到 edl」退出，按设备类口径计为通过，exe 包内自带 `edl/`
 
 ## [1.1.2] - 2026-12-25

@@ -2,6 +2,16 @@
 
 所有功能都能从命令行调用，不需要进入控制台。
 
+## 〇、调用形式（先看这条）
+
+| 入口 | 写法 | 例 |
+|---|---|---|
+| 免安装包 | 命令**不带横线** | `PlayKit.exe auto`、`PlayKit.exe matrix` |
+| 源码版轻量 CLI | `python playkit.py <命令>` | `python playkit.py matrix` |
+| 源码版 TUI / 切槽 | 带横线的开关 | `python playkit_tui.py --auto`、`python slot_tool.py --auto` |
+
+> 下面各节表格里的 `--xxx` 都是**开关名**，不是 exe 的写法：`PlayKit.exe --auto` 一定失败（`PlayKit.exe` 本质是 python.exe，CPython 会先把 `--auto` 当成自己的选项拒掉，命令根本到不了程序里）。exe 下请写成 `PlayKit.exe auto`（与 `--auto` 等价）。
+
 ## 一、零交互全自动（最常用）
 
 | 命令 | 作用 |
