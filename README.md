@@ -72,7 +72,7 @@ python3 playkit_tui.py
 
 条目页：`e` 执行、`c` 复制全文、`b` 返回。
 
-> `e` 只对真实可执行命令出现（1265 条中有 106 条）。会改动设备数据的命令（`flash`/`erase`/`format`/`set-active`）需要先按 `y` 确认。
+> `e` 只对真实可执行命令出现（1265 条中有 216 条）。会改动设备数据的命令（`flash`/`erase`/`format`/`set-active`）需要先按 `y` 确认。
 
 ### 命令行
 
