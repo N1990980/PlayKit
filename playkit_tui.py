@@ -1481,7 +1481,11 @@ def main(argv=None):
             print("%d\t%s\t%d" % (i, g["name"], len(g["items"])))
         return 0
     if "--grep" in argv:
-        q = argv[argv.index("--grep") + 1].lower()
+        k = argv.index("--grep")
+        if k + 1 >= len(argv) or not argv[k + 1].strip():
+            print("用法：--grep 关键词   例如 --grep 9008")
+            return 2
+        q = argv[k + 1].lower()
         hit = 0
         for i, g in enumerate(caps["groups"], 1):
             for j, it in enumerate(g["items"], 1):
@@ -1492,7 +1496,11 @@ def main(argv=None):
         return 0
     if "--hwid" in argv:
         import slot_tool
-        q = argv[argv.index("--hwid") + 1]
+        k = argv.index("--hwid")
+        if k + 1 >= len(argv) or not argv[k + 1].strip():
+            print("用法：--hwid 型号/HWID   例如 --hwid 23127PN0CC")
+            return 2
+        q = argv[k + 1]
         rows = slot_tool.hwid_find(q)
         print("%-18s %-4s %-18s %s" % ("HWID", "份", "PKHash", "平台"))
         for hw, v in rows:

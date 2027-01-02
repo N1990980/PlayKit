@@ -17,6 +17,8 @@
   现在 `do_switch` 第①步、试 loader 循环前、`do_rollback` 都先判 `device_present()`，不在线即返回 2 并说明「当前模式：adb，先跑 --enter-edl」（真机实测 `deep`/`rollback`/`dry-run` 从 30 秒超时降到 2.7 秒，`auto` 保留合法的 25 秒等待后 rc=2 退出）
 - **界面页脚 `foot()` 非交互调用无限等待**：`input("回车返回")` 未做终端判断，脚本 / 重定向 / `stdin=NUL` 调用时一直阻塞，`matrix` / `list` 等页面因此超时。
   非 TTY 时直接返回，EOF / Ctrl-C 也不再抛栈
+- **`--grep` / `--hwid` 漏敲关键词时裸取参抛 `IndexError`**：`argv[index + 1]` 未判越界，缺参时被启动钩子包成「启动失败：list index out of range」rc=3。
+  与 `--search` / `--item` / `--fw-list` 既有口径对齐，补缺参守卫：rc=2 并打印用法提示（云端边界抽查发现，66 条用例均带关键词故未暴露）
 - **`detect` 在无终端时退出码 3**：`foot()` 的 `input()` 读到 EOF 抛 `EOFError`，被启动钩子的 `except BaseException` 兜住并 `os._exit(3)`，表现为「看一眼就报错」。随 `foot()` 修复，现在返回 0
 
 ### 新增
